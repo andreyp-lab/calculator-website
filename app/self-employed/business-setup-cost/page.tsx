@@ -193,6 +193,7 @@ export default function BusinessSetupCostPage() {
   return (
     <>
       <CalculatorLayout
+        longRead
         title="כמה עולה לפתוח עסק? בונים תקציב פתיחה אמיתי"
         description="מדריך שמפריד בין רישום ברשויות, השקעות חד־פעמיות, הוצאות חודשיות והכסף שצריך עד שהלקוחות מתחילים לשלם."
         breadcrumbs={[

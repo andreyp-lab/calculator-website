@@ -62,6 +62,7 @@ const faq = [
 export default function WithholdingTaxPage() {
   return (
     <CalculatorLayout
+      longRead
       title="ניכוי מס במקור ואישור ניהול ספרים — מה שולחים ללקוח?"
       description="מדריך לעצמאי שקיבל בקשה לאישורים, לתשלום שנוכה ממנו מס ולהכנת האסמכתאות לסוף השנה."
       breadcrumbs={[

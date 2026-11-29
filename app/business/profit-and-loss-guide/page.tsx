@@ -135,6 +135,7 @@ export default function ProfitAndLossGuidePage() {
         </section>
 
         <div className="space-y-12 text-ink/80">
+          <CourseCTA slot="start" />
           <section aria-labelledby="structure">
             <h2 id="structure" className="font-serif text-3xl text-ink">
               מבנה עבודה שימושי — לא תבנית אחידה לכל עסק
@@ -218,6 +219,7 @@ export default function ProfitAndLossGuidePage() {
             </p>
           </section>
 
+          <CourseCTA slot="middle" />
           <section aria-labelledby="reconcile">
             <h2 id="reconcile" className="font-serif text-3xl text-ink">
               בדיקת הדוח לפני שמסיקים מסקנות

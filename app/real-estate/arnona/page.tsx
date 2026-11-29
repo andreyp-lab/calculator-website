@@ -67,7 +67,7 @@ const faqItems = [
 
 export default function ArnonaPage() {
   return (
-    <CalculatorLayout
+    <CalculatorLayout longRead
       pageUrl="/real-estate/arnona"
       title="מחשבון ארנונה לפי עיר ואזור"
       description="ארנונה למגורים לפי תעריפי הצו הרשמי של העירייה: אזור, סוג בניין, שטח והנחות."

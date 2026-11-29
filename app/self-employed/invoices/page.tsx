@@ -229,6 +229,7 @@ export default function InvoicesPage() {
         </nav>
 
         <div className="guide-copy prose prose-lg max-w-none text-ink leading-relaxed">
+          <CourseCTA slot="start" />
           <h2 id="documents" className="scroll-mt-40">סוגי המסמכים — טבלת מפתח</h2>
           <p>
             יש שלושה מסמכי יסוד — חשבונית עסקה, חשבונית מס וקבלה — ולצדם מסמך משולב נפוץ:
@@ -385,6 +386,7 @@ export default function InvoicesPage() {
         </section>
 
         <div className="guide-copy prose prose-lg max-w-none text-ink leading-relaxed">
+          <CourseCTA slot="middle" />
           <h2 id="allocation" className="scroll-mt-40">חשבוניות ישראל — מספרי הקצאה 2026</h2>
           <p>
             מספר הקצאה הוא מספר בן תשע ספרות שמתקבל מרשות המסים ומתווסף למספר האסמכתה

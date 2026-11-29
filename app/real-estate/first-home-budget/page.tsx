@@ -39,7 +39,7 @@ export default function FirstHomeBudgetPage() {
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(article).replace(/</g, '\\u003c') }} />
     <FAQSchema items={faq} />
-    <CalculatorLayout
+    <CalculatorLayout longRead
       title={TITLE} description={DESCRIPTION} pageUrl={PATH} lastUpdated={UPDATED}
       breadcrumbs={[{ label: 'דף הבית', href: '/' }, { label: 'נדל״ן ומשכנתאות', href: '/real-estate' }, { label: 'תקציב לדירה ראשונה' }]}
       disclaimerText="מידע כללי לתכנון תקציב, שאינו ייעוץ מס, משפטי או משכנתאות. סכומי המס, תנאי המימון והתחייבויות העסקה מחייבים בדיקה אישית עם בעלי המקצוע המתאימים לפני חתימה."

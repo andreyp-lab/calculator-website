@@ -13,7 +13,7 @@ export const metadata: Metadata = withPageSocialMetadata({
 });
 
 export default function RentVsBuyComparePage() {
-  return <CalculatorLayout
+  return <CalculatorLayout longRead
     title="שכירות מול קניית דירה"
     description="מדריך לאיסוף נתונים ולהשוואת החלופות לפי הדירה והנסיבות שלכם."
     breadcrumbs={[

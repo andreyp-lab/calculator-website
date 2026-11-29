@@ -166,6 +166,7 @@ export default function FirstNinetyDaysPage() {
         </nav>
 
         <div className="prose prose-lg max-w-none leading-relaxed text-ink">
+          <CourseCTA slot="start" />
           <section id="days-1-14" className="scroll-mt-40">
             <h2>ימים 1–14: מאמתים שהעסק באמת רשום</h2>
             <p>
@@ -264,6 +265,7 @@ export default function FirstNinetyDaysPage() {
             </p>
           </section>
 
+          <CourseCTA slot="middle" />
           <section id="days-31-60" className="scroll-mt-40">
             <h2>ימים 31–60: סוגרים חודש ראשון שאפשר להסביר</h2>
             <p>

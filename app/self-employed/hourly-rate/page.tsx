@@ -104,6 +104,7 @@ const faqItems = [
 export default function HourlyRatePage() {
   return (
     <CalculatorLayout
+      longRead
       title="תמחור שעת עבודה לעצמאי ולפרילנסר"
       description="מחשבון ומדריך לקביעת יעד תעריף לפי שעות חיוב, עלויות, עתודות ורווח — לפני שמנסחים הצעה ללקוח."
       breadcrumbs={[

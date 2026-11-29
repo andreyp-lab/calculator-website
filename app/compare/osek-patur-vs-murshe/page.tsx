@@ -244,6 +244,7 @@ export default function OsekPaturVsMurshePage() {
           </p>
         </section>
 
+        <CourseCTA slot="start" />
         <section className="mb-12" aria-labelledby="comparison-heading">
           <div className="mb-5">
             <p className="mb-2 font-mono text-xs uppercase tracking-[0.14em] text-gold">שורה מול שורה</p>
@@ -326,6 +327,7 @@ export default function OsekPaturVsMurshePage() {
             </p>
           </section>
 
+          <CourseCTA slot="middle" />
           <section aria-labelledby="decision-factors">
             <h2 id="decision-factors" className="mb-4 text-2xl font-bold md:text-3xl">
               אילו נתונים כדאי לבדוק לפני שבוחרים?

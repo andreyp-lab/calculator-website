@@ -267,6 +267,7 @@ export default function EsekZeirVsOsekPaturPage() {
         </nav>
 
         <div className="space-y-12 text-ink">
+          <CourseCTA slot="start" />
           <section id="two-systems" className="scroll-mt-40" aria-labelledby="two-systems-heading">
             <h2 id="two-systems-heading" className="mb-4 text-2xl font-bold md:text-3xl">
               קודם מפרידים: מע״מ לחוד ומס הכנסה לחוד
@@ -394,6 +395,7 @@ export default function EsekZeirVsOsekPaturPage() {
             </p>
           </section>
 
+          <CourseCTA slot="middle" />
           <section id="reporting" className="scroll-mt-40" aria-labelledby="reporting-heading">
             <h2 id="reporting-heading" className="mb-4 text-2xl font-bold md:text-3xl">
               רישום, תיאום מס ודיווח שנתי מקוצר

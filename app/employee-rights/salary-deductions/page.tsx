@@ -148,7 +148,7 @@ export default function Page() {
   );
 
   return (
-    <CalculatorLayout
+    <CalculatorLayout longRead
       title="מחשבון ניכויים ממשכורת 2026 — מה מנכים ולמה"
       description="פירוט שורה-שורה של כל ניכוי מהברוטו: מס הכנסה לפי מדרגות, ביטוח לאומי, דמי בריאות ופנסיה — כמה יורד, באיזה אחוז, ומה נשאר נטו."
       breadcrumbs={[

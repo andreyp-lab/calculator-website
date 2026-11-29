@@ -157,6 +157,7 @@ export default function BusinessCreditPreparationPage() {
         </section>
 
         <div className="prose prose-lg max-w-none text-ink leading-relaxed">
+          <CourseCTA slot="start" />
           <h2>מתחילים מהצורך, לא מההלוואה</h2>
           <p>
             לפני איסוף הקבצים, כתבו פסקה קצרה שמסבירה את מטרת הבקשה. האם הכסף מיועד לרכישת
@@ -221,6 +222,7 @@ export default function BusinessCreditPreparationPage() {
             שהזנתם; הוא אינו מעריך אם בקשת האשראי תאושר.
           </p>
 
+          <CourseCTA slot="middle" />
           <h2>מתאימים בין הדוחות, החשבון והבקשה</h2>
           <p>
             עברו על דוח הרווח וההפסד, המאזן או המאזן הבוחן ועל נתוני החשבון לאותה תקופה.

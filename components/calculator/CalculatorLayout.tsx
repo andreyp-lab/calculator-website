@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { Children, cloneElement, Fragment, isValidElement, ReactNode } from 'react';
 import { Breadcrumbs, Breadcrumb } from './Breadcrumbs';
 import { DisclaimerBox } from './DisclaimerBox';
 import { AuthorBox } from './AuthorBox';
@@ -28,6 +28,54 @@ interface CalculatorLayoutProps {
   embed?: ReactNode;
   /** כתב ויתור ייעודי למחשבון רגיש; ללא ערך מוצג הנוסח הכללי. */
   disclaimerText?: string;
+  /** טקסט ארוך: שלושה באנרים לקורס (התחלה, אמצע התוכן, סוף). ברירת המחדל נקבעת לפי אורך התוכן. */
+  longRead?: boolean;
+}
+
+const LONG_CONTENT_WORDS = 600;
+
+/** ספירת מילים של הטקסט הכתוב ישירות ב-JSX (בלי טקסט שרכיבים פנימיים מייצרים). */
+function countWords(node: ReactNode): number {
+  if (typeof node === 'string' || typeof node === 'number') return String(node).split(/\s+/).filter(Boolean).length;
+  if (Array.isArray(node)) return node.reduce<number>((sum, child) => sum + countWords(child), 0);
+  return isValidElement<{ children?: ReactNode }>(node) ? countWords(node.props.children) : 0;
+}
+
+/**
+ * מפצל תוכן (Fragment או div עוטף) לפני ה-h2 הקרוב ביותר לאמצע, לפי אורך הטקסט.
+ * אם אין מבנה כזה, התוכן נשאר שלם ולא נוסף באנר אמצע.
+ */
+function splitAtMiddleHeading(content: ReactNode): [ReactNode, ReactNode] {
+  if (
+    !isValidElement<{ children?: ReactNode }>(content) ||
+    (content.type !== Fragment && content.type !== 'div')
+  ) {
+    return [content, null];
+  }
+  const nodes = Children.toArray(content.props.children);
+  const textLength = (node: ReactNode): number => {
+    if (typeof node === 'string' || typeof node === 'number') return String(node).length;
+    if (Array.isArray(node)) return node.reduce<number>((sum, child) => sum + textLength(child), 0);
+    return isValidElement<{ children?: ReactNode }>(node) ? textLength(node.props.children) : 0;
+  };
+  const lengths = nodes.map(textLength);
+  const half = lengths.reduce((sum, length) => sum + length, 0) / 2;
+  let before = 0;
+  let splitAt = -1;
+  let bestDistance = Infinity;
+  nodes.forEach((node, index) => {
+    if (index > 0 && isValidElement(node) && node.type === 'h2' && Math.abs(before - half) < bestDistance) {
+      bestDistance = Math.abs(before - half);
+      splitAt = index;
+    }
+    before += lengths[index];
+  });
+  if (splitAt <= 0) return [content, null];
+  // כל חצי נשאר בתוך אותו עוטף, כדי לשמור על העיצוב שלו.
+  return [
+    cloneElement(content, { key: 'content-start' }, ...nodes.slice(0, splitAt)),
+    cloneElement(content, { key: 'content-rest' }, ...nodes.slice(splitAt)),
+  ];
 }
 
 export function CalculatorLayout({
@@ -43,7 +91,10 @@ export function CalculatorLayout({
   quickAnswer,
   embed,
   disclaimerText,
+  longRead: longReadProp,
 }: CalculatorLayoutProps) {
+  const longRead = longReadProp ?? countWords(content) >= LONG_CONTENT_WORDS;
+  const [contentStart, contentRest] = longRead ? splitAtMiddleHeading(content) : [content, null];
   // בנה BreadcrumbList items מה-breadcrumbs הקיימים.
   // ל-breadcrumb האחרון (הדף הנוכחי) אין href, ולכן נשתמש ב-pageUrl;
   // בלעדיו נשמיט את item לגמרי – schema.org מתיר זאת לאיבר האחרון,
@@ -95,13 +146,19 @@ export function CalculatorLayout({
         </div>
 
         {/* קידום קורסי FinSchool — מיד אחרי התוצאה והדיסקליימר, לפני התוכן */}
-        <CourseCTA />
+        <CourseCTA slot={longRead ? 'start' : 'end'} />
 
         {/* Content */}
         {content && (
-          <section className="prose guide-copy min-w-0 mb-12 text-ink">
-            {content}
+          <section className={`prose guide-copy min-w-0 text-ink ${contentRest ? '' : 'mb-12'}`}>
+            {contentStart}
           </section>
+        )}
+        {contentRest && (
+          <>
+            <CourseCTA slot="middle" />
+            <section className="prose guide-copy min-w-0 mb-12 text-ink">{contentRest}</section>
+          </>
         )}
 
         {/* FAQ */}
@@ -119,6 +176,8 @@ export function CalculatorLayout({
             {sources}
           </section>
         )}
+
+        {longRead && <CourseCTA slot="end" />}
 
         {/* Related calculators — internal linking */}
         <RelatedCalculators currentPath={currentPath} />

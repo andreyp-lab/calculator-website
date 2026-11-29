@@ -129,6 +129,7 @@ export default function WorkingCapitalGuidePage() {
         </section>
 
         <div className="space-y-12 text-ink/80">
+          <CourseCTA slot="start" />
           <section aria-labelledby="classification">
             <h2 id="classification" className="font-serif text-3xl text-ink">
               קודם מסווגים נכון, אחר כך מחשבים
@@ -224,6 +225,7 @@ export default function WorkingCapitalGuidePage() {
             </p>
           </section>
 
+          <CourseCTA slot="middle" />
           <section aria-labelledby="management">
             <h2 id="management" className="font-serif text-3xl text-ink">
               פעולות ניהול שאפשר לבחון

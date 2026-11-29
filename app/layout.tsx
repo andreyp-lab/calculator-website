@@ -1,3 +1,5 @@
+import { CourseCTA } from '@/components/marketing/CourseCTA';
+import { CourseAutoPlacement } from '@/components/marketing/CourseAutoPlacement';
 import type { Metadata, Viewport } from "next";
 import { Heebo, JetBrains_Mono, Frank_Ruhl_Libre } from "next/font/google";
 import "./globals.css";
@@ -196,7 +198,14 @@ export default function RootLayout({
           <SkipToContent />
           <Ticker />
           <Header />
-          <main id="main-content" className="flex-1">{children}</main>
+          <main id="main-content" className="flex-1">
+            {children}
+            {/* באנר סיום לכל עמוד; מוסתר כשלעמוד יש באנר סיום משלו (globals.css). */}
+            <div className="mx-auto w-full max-w-4xl px-4">
+              <CourseCTA siteWide />
+            </div>
+          </main>
+          <CourseAutoPlacement />
           <Footer />
           <AccessibilityWidget />
         </AccessibilityProvider>

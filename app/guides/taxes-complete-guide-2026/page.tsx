@@ -1,3 +1,4 @@
+import { CourseCTA } from '@/components/marketing/CourseCTA';
 import { withPageSocialMetadata } from '@/lib/config/site-info';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -233,6 +234,7 @@ export default function TaxesCompleteGuide() {
           </section>
 
           {/* Section 1 */}
+          <CourseCTA slot="start" />
           <section id="why" className="mb-14 scroll-mt-8">
             <h2 className="text-2xl md:text-3xl font-bold text-ink mb-6 pb-2 border-b-2 border-ink/20">
               1. למה חשוב לבדוק זכאות אישית
@@ -487,6 +489,7 @@ export default function TaxesCompleteGuide() {
           </section>
 
           {/* Section 7 */}
+          <CourseCTA slot="middle" />
           <section id="capital-gains" className="mb-14 scroll-mt-8">
             <h2 className="text-2xl md:text-3xl font-bold text-ink mb-6 pb-2 border-b-2 border-ink/20">
               7. מס שבח – מכירת דירה, מס לינארי

@@ -108,6 +108,7 @@ export default function CloseBusinessPage() {
   return (
     <>
       <CalculatorLayout
+        longRead
         title={TITLE}
         description={DESCRIPTION}
         pageUrl={PAGE_PATH}

@@ -598,3 +598,8 @@
     direction: rtl !important;
   }
 }
+
+/* באנר הסיום הכללי מופיע רק בעמוד שאין לו באנר סיום משלו. */
+main#main-content:has([data-course-slot='end']:not([data-course-global])) [data-course-global] {
+  display: none;
+}

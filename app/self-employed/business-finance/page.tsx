@@ -143,6 +143,7 @@ export default function BusinessFinancePage() {
             החינמיים באתר שעושים את העבודה במקומכם.
           </p>
 
+          <CourseCTA slot="start" />
           <h2>שלב 1: הפרדת חשבון עסקי-פרטי — הבסיס לכל השאר</h2>
           <p>
             הטעות הראשונה והנפוצה ביותר של עצמאים בתחילת הדרך: כל ההכנסות וההוצאות — עסקיות
@@ -327,6 +328,7 @@ export default function BusinessFinancePage() {
             </li>
           </ol>
 
+          <CourseCTA slot="middle" />
           <h2>שלב 4: דוח רווח והפסד פשוט לעצמאי</h2>
           <p>
             אם התזרים עונה על השאלה &quot;האם יהיה לי כסף בחשבון?&quot;, דוח הרווח וההפסד (P&L) עונה על

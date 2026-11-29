@@ -1,10 +1,11 @@
-export type CourseId = 'cpa' | 'cfo';
+export type CourseId = 'cpa' | 'cfo' | 'ai';
 
 export type CoursePlacement =
   | 'blog'
   | 'business'
   | 'calculator'
   | 'comparison'
+  | 'general'
   | 'guide'
   | 'self-employed'
   | 'tool';
@@ -17,7 +18,11 @@ export interface CourseRoutingMatch {
 export const COURSE_DESTINATIONS: Record<CourseId, string> = {
   cpa: '/course/self-employed',
   cfo: '/course/business',
+  ai: 'https://claudecourse.co.il/course',
 };
+
+/** עמודי המכירה עצמם והווידג'טים שמוטמעים באתרים של אחרים — בלי באנרים. */
+const NO_PROMOTION_PREFIXES = ['/course', '/embed'] as const;
 
 type ExactRule = CourseRoutingMatch & {
   paths: readonly string[];
@@ -97,6 +102,8 @@ const PREFIX_RULES: readonly PrefixRule[] = [
   { courseId: 'cpa', placement: 'self-employed', prefix: '/self-employed' },
   { courseId: 'cfo', placement: 'business', prefix: '/business' },
   { courseId: 'cfo', placement: 'tool', prefix: '/tools' },
+  { courseId: 'cpa', placement: 'guide', prefix: '/business-start' },
+  { courseId: 'cfo', placement: 'calculator', prefix: '/loans' },
 ];
 
 /**
@@ -133,6 +140,10 @@ export function getCourseRouting(path: string | null | undefined): CourseRouting
 
   const normalizedPath = normalizeCoursePath(path);
 
+  if (NO_PROMOTION_PREFIXES.some((prefix) => matchesPrefix(normalizedPath, prefix))) {
+    return null;
+  }
+
   for (const rule of EXACT_RULES) {
     if (rule.paths.includes(normalizedPath)) {
       return { courseId: rule.courseId, placement: rule.placement };
@@ -145,7 +156,8 @@ export function getCourseRouting(path: string | null | undefined): CourseRouting
     }
   }
 
-  return null;
+  // כל שאר העמודים (שכירים, מיסוי אישי, נדל״ן, חיסכון, רכב ועוד): קורס Claude.
+  return { courseId: 'ai', placement: 'general' };
 }
 
 export function hasExistingCoursePromotion(path: string | null | undefined): boolean {

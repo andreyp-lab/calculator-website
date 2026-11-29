@@ -57,7 +57,7 @@ export default async function ArnonaCityRoute({ params }: { params: Promise<{ ci
   ];
 
   return (
-    <CalculatorLayout
+    <CalculatorLayout longRead
       pageUrl={`/real-estate/arnona/${page.slug}`}
       title={`ארנונה ב${page.name} ${c.year}`}
       description={`תעריפי ארנונה למגורים ב${page.name} לפי אזור וסוג בניין, מחשבון והנחות — מצו הארנונה הרשמי.`}

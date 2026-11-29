@@ -1,3 +1,4 @@
+import { CourseCTA } from '@/components/marketing/CourseCTA';
 import { withPageSocialMetadata } from '@/lib/config/site-info';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -49,6 +50,7 @@ export default function BusinessHubPage() {
           </p>
         </div>
 
+        <CourseCTA slot="start" />
         <section className="mb-10" aria-labelledby="finance-guides-title">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-gold mb-2">
             {'// '}ניהול כספי העסק

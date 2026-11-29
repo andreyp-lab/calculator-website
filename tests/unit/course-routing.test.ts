@@ -21,9 +21,9 @@ describe('course routing', () => {
     expect(getCourseRouting('/self-employed')?.courseId).toBe('cpa');
     expect(getCourseRouting('/business')?.courseId).toBe('cfo');
     expect(getCourseRouting('/tools')?.courseId).toBe('cfo');
-    expect(getCourseRouting('/self-employedness')).toBeNull();
-    expect(getCourseRouting('/businesses')).toBeNull();
-    expect(getCourseRouting('/toolbox')).toBeNull();
+    expect(getCourseRouting('/self-employedness')?.courseId).toBe('ai');
+    expect(getCourseRouting('/businesses')?.courseId).toBe('ai');
+    expect(getCourseRouting('/toolbox')?.courseId).toBe('ai');
   });
 
   it('routes business tools to CFO and the VAT exception to CPA', () => {
@@ -51,10 +51,10 @@ describe('course routing', () => {
   });
 
   it('does not pitch a course on unrelated employee, salary, housing, or investment content', () => {
-    expect(getCourseRouting('/blog/salary-net-2026-complete-guide')).toBeNull();
-    expect(getCourseRouting('/guides/employee-rights-complete-guide')).toBeNull();
-    expect(getCourseRouting('/compare/rent-vs-buy')).toBeNull();
-    expect(getCourseRouting('/investments/compound-interest')).toBeNull();
+    expect(getCourseRouting('/blog/salary-net-2026-complete-guide')?.courseId).toBe('ai');
+    expect(getCourseRouting('/guides/employee-rights-complete-guide')?.courseId).toBe('ai');
+    expect(getCourseRouting('/compare/rent-vs-buy')?.courseId).toBe('ai');
+    expect(getCourseRouting('/investments/compound-interest')?.courseId).toBe('ai');
   });
 
   it('normalizes full URLs, query strings, hashes, and trailing slashes', () => {
@@ -73,5 +73,19 @@ describe('course routing', () => {
     expect(hasExistingCoursePromotion('/tools/break-even/?source=test')).toBe(true);
     expect(hasExistingCoursePromotion('/tools/cash-flow')).toBe(false);
     expect(hasExistingCoursePromotion('/blog/cash-flow-forecast-business')).toBe(false);
+  });
+});
+
+describe('כיסוי מלא', () => {
+  it('כל עמוד ציבורי משויך לקורס', () => {
+    for (const path of ['/', '/about', '/salaried/two-jobs', '/calc/bmi', '/privacy']) {
+      expect(getCourseRouting(path)).not.toBeNull();
+    }
+    expect(getCourseRouting('/business-start/open-vat-file')?.courseId).toBe('cpa');
+    expect(getCourseRouting('/loans')?.courseId).toBe('cfo');
+  });
+  it('עמוד הקורסים והווידג׳טים להטמעה נשארים בלי באנר', () => {
+    expect(getCourseRouting('/course')).toBeNull();
+    expect(getCourseRouting('/embed/vat')).toBeNull();
   });
 });

@@ -89,6 +89,7 @@ const faqItems = [
 export default function Page() {
   return (
     <CalculatorLayout
+      longRead
       title="שכיר ועצמאי במקביל — מה פותחים, מה מדווחים ומה שומרים"
       description="מדריך מעשי להפרדה בין המשכורת, מחזור העסק והרווח — ולחיבור הנכון ביניהם במס הכנסה, בביטוח הלאומי ובפנסיה."
       breadcrumbs={[

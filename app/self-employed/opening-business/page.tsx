@@ -201,6 +201,7 @@ export default function OpeningBusinessPage() {
         </section>
 
         <div className="prose prose-lg max-w-none text-ink leading-relaxed">
+          <CourseCTA slot="start" />
           <h2>שלושת הרישומים שצריך להסדיר</h2>
           <ol>
             <li>
@@ -502,6 +503,7 @@ export default function OpeningBusinessPage() {
         </section>
 
         {/* Step-by-step registration section */}
+        <CourseCTA slot="middle" />
         <section className="mb-10">
           <h2 className="text-2xl font-bold text-ink mb-6">פתיחת תיק ברשויות — מה צריך לבדוק</h2>
           <p className="text-ink/70 mb-6 leading-relaxed">

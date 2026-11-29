@@ -87,7 +87,7 @@ const faqItems = [
 
 export default function TaxReturnFullPage() {
   return (
-    <CalculatorLayout
+    <CalculatorLayout longRead
       title="תחשיב מס שנתי מורחב לשכירים"
       description="תחשיב שורה-שורה לשנים 2020–2025 למקורות ולזכאויות הנתמכים: שכר, שכירות, ריבית, דיבידנד ורווחי הון, קיזוז הפסדים, מס יסף ומס זר."
       breadcrumbs={[

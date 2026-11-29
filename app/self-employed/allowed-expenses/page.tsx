@@ -92,6 +92,7 @@ const faqItems = [
 export default function AllowedExpensesPage() {
   return (
     <CalculatorLayout
+      longRead
       title="הוצאות מוכרות לעצמאי — מדריך מעשי"
       description="כך מסווגים הוצאה למס הכנסה, בודקים מע״מ תשומות ובונים תיק מסמכים שאפשר להסביר גם חודשים אחרי הרכישה."
       breadcrumbs={[
