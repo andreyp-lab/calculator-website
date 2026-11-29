@@ -241,6 +241,17 @@ export default function ProfitAndLossGuidePage() {
               </Link>
               . תוצאת כלי אינה תחליף לרישומי הנהלת החשבונות.
             </p>
+            <p className="mt-4 leading-7">
+              מי שרוצה להפוך את הדוח להחלטות על תמחור, קווי פעילות ורווחיות יכול להיעזר ב
+              <a
+                href="https://profitmargin.co.il/services/%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99-%D7%A0%D7%99%D7%94%D7%95%D7%9C-%D7%9B%D7%A1%D7%A4%D7%99%D7%9D/"
+                target="_blank"
+                rel="noopener" className="font-medium text-gold underline underline-offset-4"
+              >
+                שירותי CFO במיקור חוץ
+              </a>
+              {' '}של ProfitMargin, העסק של כותב המדריך.
+            </p>
           </section>
 
           <section aria-labelledby="tax-report" className="border border-ink/15 bg-white p-6">

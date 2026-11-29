@@ -260,6 +260,17 @@ export default function BusinessCreditPreparationPage() {
             מרשימת המסמכים בלבד. השוואה בין הצעות צריכה להתייחס לאותו סכום, תקופה ומבנה
             החזר, ולא רק לתשלום הראשון או לכותרת השיווקית.
           </p>
+          <p>
+            בעסק שבו הדוחות, התזרים וההתנהלות מול הבנק דורשים טיפול שוטף, אפשר להיעזר ב
+            <a
+              href="https://profitmargin.co.il/services/%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99-%D7%A0%D7%99%D7%94%D7%95%D7%9C-%D7%9B%D7%A1%D7%A4%D7%99%D7%9D/"
+              target="_blank"
+              rel="noopener"
+            >
+              ניהול כספים במיקור חוץ
+            </a>{' '}
+            דרך ProfitMargin, העסק של כותב המדריך.
+          </p>
 
           <div className="not-prose my-8 border border-ink/15 bg-paper p-6">
             <h2 className="mb-4 text-xl font-bold text-ink">בדיקה לפני שליחה</h2>

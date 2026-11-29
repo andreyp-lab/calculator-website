@@ -38,7 +38,7 @@ const personSchema = {
   },
   worksFor: { '@type': 'Organization', name: 'חשבונאי' },
   url: `${SITE_URL}/about`,
-  sameAs: ['https://www.linkedin.com/in/andreypl/'],
+  sameAs: ['https://www.linkedin.com/in/andreypl/', 'https://profitmargin.co.il/%D7%90%D7%95%D7%93%D7%95%D7%AA/'],
 };
 
 export default function About() {
@@ -88,6 +88,18 @@ export default function About() {
             הפיננסית ובבניית אוטומציות וכלים פיננסיים.
             את הידע הזה אני מעביר הלאה בקורסים הדיגיטליים של{' '}
             <a href="/course" className="text-gold hover:text-gold-2 underline">FinSchool</a>.
+          </p>
+          <p className="text-ink/70 mt-4 leading-relaxed">
+            לעסקים שצריכים ליווי שוטף ולא רק מידע, אני נותן שירות דרך העסק שלי, ProfitMargin:{' '}
+            <a
+              href="https://profitmargin.co.il/services/%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99-%D7%A0%D7%99%D7%94%D7%95%D7%9C-%D7%9B%D7%A1%D7%A4%D7%99%D7%9D/"
+              target="_blank"
+              rel="noopener"
+              className="text-gold hover:text-gold-2 underline"
+            >
+              ניהול כספים במיקור חוץ (CFO)
+            </a>
+            .
           </p>
         </section>
 

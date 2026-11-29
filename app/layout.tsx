@@ -137,7 +137,7 @@ const organizationSchema = {
     name: "אנדרי פלטונוב",
     jobTitle: "רואה חשבון מוסמך וסמנכ״ל כספים",
     url: `${SITE_URL}/about`,
-    sameAs: ["https://www.linkedin.com/in/andreypl/"],
+    sameAs: ["https://www.linkedin.com/in/andreypl/", "https://profitmargin.co.il/%D7%90%D7%95%D7%93%D7%95%D7%AA/"],
   },
 };
 
