@@ -9,6 +9,7 @@ import {
   getCourseRouting,
   hasExistingCoursePromotion,
   normalizeCoursePath,
+  withBannerUtm,
   type CourseId,
   type CoursePlacement,
 } from '@/lib/data/course-routing';
@@ -131,7 +132,7 @@ type AnalyticsWindow = Window & {
   gtag?: (...args: unknown[]) => void;
 };
 
-function trackCourseEvent(eventName: string, params: Record<string, string>) {
+export function trackCourseEvent(eventName: string, params: Record<string, string>) {
   const analytics = window as AnalyticsWindow;
   analytics.dataLayer = analytics.dataLayer || [];
   analytics.gtag = analytics.gtag || function gtag(...args: unknown[]) {
@@ -301,6 +302,9 @@ export function CourseCTA({
   if (!sourcePath || !resolvedCourseId || shouldSuppress) return null;
 
   const course = COURSES[resolvedCourseId];
+  // קורס Claude נמכר בדומיין נפרד, ולכן רק הקישור אליו מקבל UTM.
+  const href =
+    resolvedCourseId === 'ai' ? withBannerUtm(course.url, 'ai-course', slot) : course.url;
   const copy = getContextualCopy(sourcePath, resolvedCourseId);
 
   const trackClick = () => {
@@ -330,7 +334,7 @@ export function CourseCTA({
           <p className="!m-0 text-sm leading-relaxed text-ink/70">{message.support}</p>
         </div>
         <Link
-          href={course.url}
+          href={href}
           onClick={trackClick}
           className="inline-block shrink-0 border border-gold px-5 py-2.5 text-center text-sm font-bold !text-ink !no-underline transition hover:bg-gold hover:!text-paper"
         >
@@ -361,7 +365,7 @@ export function CourseCTA({
           ))}
         </ul>
         <Link
-          href={course.url}
+          href={href}
           onClick={trackClick}
           className="inline-block bg-ink px-6 py-3 text-sm font-bold !text-cream !no-underline transition hover:bg-ink-deep"
         >
@@ -391,7 +395,7 @@ export function CourseCTA({
       </p>
       <div className="flex flex-wrap items-center gap-4">
         <Link
-          href={course.url}
+          href={href}
           onClick={trackClick}
           className="inline-block bg-gold px-8 py-3.5 text-sm font-bold text-paper transition hover:bg-gold-2"
         >

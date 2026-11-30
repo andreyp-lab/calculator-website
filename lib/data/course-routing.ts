@@ -21,6 +21,20 @@ export const COURSE_DESTINATIONS: Record<CourseId, string> = {
   ai: 'https://claudecourse.co.il/course',
 };
 
+export const FINANCE_SERVICE_URL =
+  'https://profitmargin.co.il/services/%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99-%D7%A0%D7%99%D7%94%D7%95%D7%9C-%D7%9B%D7%A1%D7%A4%D7%99%D7%9D/';
+
+/** UTM לבאנרים שמפנים לאתר אחר; utm_content מזהה את מיקום הבאנר. */
+export function withBannerUtm(url: string, campaign: string, content: string): string {
+  const params = new URLSearchParams({
+    utm_source: 'cheshbonai',
+    utm_medium: 'banner',
+    utm_campaign: campaign,
+    utm_content: content,
+  });
+  return `${url}?${params.toString()}`;
+}
+
 /** עמודי המכירה עצמם והווידג'טים שמוטמעים באתרים של אחרים — בלי באנרים. */
 const NO_PROMOTION_PREFIXES = ['/course', '/embed'] as const;
 

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   getCourseRouting,
+  withBannerUtm,
   hasExistingCoursePromotion,
   normalizeCoursePath,
 } from '@/lib/data/course-routing';
@@ -87,5 +88,18 @@ describe('כיסוי מלא', () => {
   it('עמוד הקורסים והווידג׳טים להטמעה נשארים בלי באנר', () => {
     expect(getCourseRouting('/course')).toBeNull();
     expect(getCourseRouting('/embed/vat')).toBeNull();
+  });
+});
+
+describe('withBannerUtm', () => {
+  it('tags the external Claude course link with the banner position', () => {
+    const url = new URL(withBannerUtm('https://claudecourse.co.il/course', 'ai-course', 'middle'));
+    expect(url.origin + url.pathname).toBe('https://claudecourse.co.il/course');
+    expect(Object.fromEntries(url.searchParams)).toEqual({
+      utm_source: 'cheshbonai',
+      utm_medium: 'banner',
+      utm_campaign: 'ai-course',
+      utm_content: 'middle',
+    });
   });
 });
