@@ -1,6 +1,7 @@
 import { withPageSocialMetadata } from '@/lib/config/site-info';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { BOOKKEEPING_SERVICE_URL } from '@/lib/data/course-routing';
 
 export const metadata: Metadata = withPageSocialMetadata({
   title: 'חברה בע"מ או עוסק מורשה — השוואת שיקולים',
@@ -39,6 +40,12 @@ export default function CorporationVsIndividualPage() {
           <li>האם יש שותפים, התחייבויות אישיות או ערבויות שמשנות את שיקולי האחריות?</li>
           <li>האם חלים על הפעילות כללי מס מיוחדים, לרבות כללים הנוגעים לחברות מעטים?</li>
         </ul>
+        <p className="mt-5 leading-relaxed">
+          את סעיף הנהלת החשבונות כדאי לבדוק מול הצעה כתובה, כי היקף הרישום בחברה שונה מזה של
+          עוסק. מי שאינו מתכוון להעסיק מנהל חשבונות שכיר יכול לקבל הצעה כזו ל
+          <a href={BOOKKEEPING_SERVICE_URL} target="_blank" rel="noopener" className="text-gold underline">הנהלת חשבונות חיצונית</a>{' '}
+          גם מ־ProfitMargin, העסק של כותב המדריך.
+        </p>
       </section>
 
       <section className="mt-10 space-y-3 leading-relaxed">

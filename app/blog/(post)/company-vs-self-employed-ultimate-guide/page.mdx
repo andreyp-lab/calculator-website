@@ -1,5 +1,6 @@
 import { withPageSocialMetadata } from '@/lib/config/site-info';
 import { BlogPostFooter } from '@/components/blog/BlogPostFooter';
+import { CONTROLLER_SERVICE_URL } from '@/lib/data/course-routing';
 
 export const metadata = withPageSocialMetadata({
   alternates: { canonical: '/blog/company-vs-self-employed-ultimate-guide' },
@@ -34,7 +35,7 @@ export const metadata = withPageSocialMetadata({
 1. רווח שנתי צפוי לאחר הוצאות עסקיות מותרות, בנפרד ממחזור המכירות.
 2. סכום שהבעלים צריך למשוך למחיה, ותוכנית להשקעה או לצבירה בעסק.
 3. שכר ממקורות אחרים, נקודות זיכוי, הפקדות פנסיוניות ונתונים אישיים שמשפיעים על המס.
-4. עלויות הנהלת חשבונות, ביקורת, רישום, אגרות ודיווחים בכל מסלול.
+4. עלויות הנהלת חשבונות, ביקורת, רישום, אגרות ודיווחים בכל מסלול. חברה שאינה מעסיקה איש כספים במשרה מלאה יכולה לבחון גם <a href={CONTROLLER_SERVICE_URL} target="_blank" rel="noopener" className="text-blue-600 hover:underline">חשב חיצוני</a> שמרכז את הדיווח השוטף — שירות שנותן בין היתר ProfitMargin, העסק של כותב המדריך.
 5. התחייבויות אישיות, סיכונים חוזיים וצורך בשותפים או במשקיעים.
 
 ראו גם את [מדריך השיקולים בין חברה לעוסק](/self-employed/corporation-vs-individual). לפני שינוי מבנה העסק יש לחשב את תוצאת המס לפי הנתונים האישיים עם בעל מקצוע. למעבר בין עבודה כשכיר לעצמאי ראו [השוואה נפרדת](/compare/employee-vs-self-employed).

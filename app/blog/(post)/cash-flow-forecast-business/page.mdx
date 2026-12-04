@@ -1,5 +1,6 @@
 import { withPageSocialMetadata } from '@/lib/config/site-info';
 import { BlogPostFooter } from '@/components/blog/BlogPostFooter';
+import { FINANCE_SERVICE_URL } from '@/lib/data/course-routing';
 
 export const metadata = withPageSocialMetadata({
   alternates: { canonical: '/blog/cash-flow-forecast-business' },
@@ -23,6 +24,6 @@ export const metadata = withPageSocialMetadata({
 
 הפרידו בין מכירה חתומה, חשבונית שנשלחה ותקבול שכבר נגבה. אם לקוח משלם מאוחר מהצפוי, הזיזו את התקבול לחודש החדש ובדקו את כל היתרות הבאות. בנו תרחיש בסיס ותרחיש שבו תקבולים מרכזיים נדחים או הוצאות עולות. שיעור עמלת פקטורינג, ריבית אשראי ומחיר תוכנה יש לברר בהצעה אישית; אין מחיר אחיד של 7.5% לפקטורינג או 15% לריבית חלופית.
 
-[מדריך ה־SBA לתכנון עסקי](https://www.sba.gov/counseling/plan-your-business/) מדגיש שילוב תחזיות ודוחות תזרים בתכנון פיננסי. השוו מדי חודש בין התחזית לגבייה ולתשלומים בפועל ועדכנו את החודשים הבאים. [כלי התזרים באתר](/tools/cash-flow) יכול לעזור בארגון תרחיש ראשוני.
+[מדריך ה־SBA לתכנון עסקי](https://www.sba.gov/counseling/plan-your-business/) מדגיש שילוב תחזיות ודוחות תזרים בתכנון פיננסי. השוו מדי חודש בין התחזית לגבייה ולתשלומים בפועל ועדכנו את החודשים הבאים. [כלי התזרים באתר](/tools/cash-flow) יכול לעזור בארגון תרחיש ראשוני. כשהתחזית כבר כוללת ריבוי לקוחות, ספקים ומסגרות אשראי ובעל העסק מתקשה לעדכן אותה לבדו מדי חודש, אפשר להעביר את המעקב ל<a href={FINANCE_SERVICE_URL} target="_blank" rel="noopener" className="text-blue-600 hover:underline">ניהול כספים במיקור חוץ</a> — שירות של ProfitMargin, העסק של כותב המאמר.
 
 <BlogPostFooter slug="cash-flow-forecast-business" />

@@ -24,6 +24,16 @@ export const COURSE_DESTINATIONS: Record<CourseId, string> = {
 export const FINANCE_SERVICE_URL =
   'https://profitmargin.co.il/services/%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99-%D7%A0%D7%99%D7%94%D7%95%D7%9C-%D7%9B%D7%A1%D7%A4%D7%99%D7%9D/';
 
+/** דפי השירות האחרים ב-ProfitMargin, לקישורי תוכן בגוף העמוד (בלי UTM). */
+export const CONTROLLER_SERVICE_URL =
+  'https://profitmargin.co.il/services/%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99-%D7%97%D7%A9%D7%91%D7%95%D7%AA-%D7%91%D7%9E%D7%99%D7%A7%D7%95%D7%A8-%D7%97%D7%95%D7%A5/';
+
+export const BOOKKEEPING_SERVICE_URL =
+  'https://profitmargin.co.il/services/%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99-%D7%94%D7%A0%D7%94%D7%9C%D7%AA-%D7%97%D7%A9%D7%91%D7%95%D7%A0%D7%95%D7%AA/';
+
+export const INTERIM_CFO_SERVICE_URL =
+  'https://profitmargin.co.il/services/%D7%9E%D7%A0%D7%94%D7%9C-%D7%9B%D7%A1%D7%A4%D7%99%D7%9D-%D7%96%D7%9E%D7%A0%D7%99/';
+
 /** UTM לבאנרים שמפנים לאתר אחר; utm_content מזהה את מיקום הבאנר. */
 export function withBannerUtm(url: string, campaign: string, content: string): string {
   const params = new URLSearchParams({

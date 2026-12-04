@@ -2,6 +2,7 @@ import { withPageSocialMetadata } from '@/lib/config/site-info';
 import type { Metadata } from 'next';
 import { CalculatorLayout } from '@/components/calculator/CalculatorLayout';
 import { FAQ } from '@/components/calculator/FAQ';
+import { FINANCE_SERVICE_URL } from '@/lib/data/course-routing';
 
 const ifrsUrl = 'https://www.ifrs.org/content/dam/ifrs/supporting-implementation/ifrs-13/education-ifrs-13-eng.pdf';
 
@@ -28,6 +29,7 @@ export default function BusinessValuationPage() {
           <li>רמת חוב, יתרות מזומנים, התחייבויות ומרכיבים שאינם חלק מהפעילות הרגילה.</li>
           <li>עסקאות וחברות בנות השוואה, בהתאמה לגודל, ענף, סיכון ומועד העסקה.</li>
         </ul>
+        <p>בעסקים רבים הנתונים האלה אינם מרוכזים במקום אחד. הכנת התחזית, ניתוח ההון החוזר וריכוז הדוחות הם חלק מעבודתו של <a href={FINANCE_SERVICE_URL} target="_blank" rel="noopener">סמנכ״ל כספים במיקור חוץ</a>, שירות שנותן ProfitMargin, העסק של כותב העמוד.</p>
         <h2>מה בודקים בהיוון תזרים?</h2>
         <p>מהוונים תחזית תזרימים באמצעות שיעור היוון המתאים לסיכון ולהגדרת התזרים. יש לבדוק רגישות לשינויים בהנחות ובערך הסופי. שימוש ברווח נקי כאילו הוא תזרים חופשי עלול להחסיר השקעות, הון חוזר והבדלים חשבונאיים.</p>
         <h2>מה בודקים במכפיל?</h2>

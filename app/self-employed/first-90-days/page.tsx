@@ -5,6 +5,7 @@ import { Breadcrumbs } from '@/components/calculator/Breadcrumbs';
 import { DisclaimerBox } from '@/components/calculator/DisclaimerBox';
 import { CourseCTA } from '@/components/marketing/CourseCTA';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
+import { BOOKKEEPING_SERVICE_URL } from '@/lib/data/course-routing';
 
 const SITE_URL = 'https://cheshbonai.co.il';
 const PAGE_PATH = '/self-employed/first-90-days';
@@ -360,7 +361,12 @@ export default function FirstNinetyDaysPage() {
               </li>
               <li>
                 <strong>האם צריך ליווי?</strong> פעילות עם עובדים, יבוא, מלאי, עסקאות מורכבות או
-                מעבר סיווג מצדיקה בדיקה מקצועית מותאמת.
+                מעבר סיווג מצדיקה בדיקה מקצועית מותאמת. כשכמות המסמכים כבר גדולה מכדי לטפל בה
+                לבד, אפשר להעביר את הרישום השוטף ל
+                <a href={BOOKKEEPING_SERVICE_URL} target="_blank" rel="noopener">
+                  הנהלת חשבונות במיקור חוץ
+                </a>
+                , שירות שקיים גם ב־ProfitMargin, העסק של כותב המדריך.
               </li>
             </ol>
           </section>

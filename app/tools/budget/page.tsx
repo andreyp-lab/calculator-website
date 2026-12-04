@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { FINANCE_SERVICE_URL } from '@/lib/data/course-routing';
 import { ScenarioBar } from '@/components/tools/ScenarioBar';
 import { SettingsCard } from '@/components/tools/SettingsCard';
 import { IncomeManager } from '@/components/tools/IncomeManager';
@@ -130,6 +131,19 @@ export default function BudgetPage() {
           הכלי מחבר את הסכומים שהזנתם ומחשב ריבית על ההלוואות לפי הנתונים שתבחרו. בשורת העובדים
           נכלל השכר החודשי שהוזן בלבד; יש להוסיף בנפרד הפרשות מעסיק, דמי ביטוח, הבראה והוצאות נוספות
           החלות בפועל. שיעור המס הוא הנחה שאתם מזינים, ולא חישוב חבות מס אישית.
+        </p>
+        <p className="text-ink/70 mb-4">
+          הכלי מתאים לבניית תקציב ראשוני. כשהעסק גדל ונדרשים מעקב חודשי של תקציב מול ביצוע,
+          תחזית מתגלגלת והתנהלות מול הבנק, יש עסקים שמעבירים את העבודה ל
+          <a
+            href={FINANCE_SERVICE_URL}
+            target="_blank"
+            rel="noopener"
+            className="text-gold underline"
+          >
+            מנהל כספים במיקור חוץ
+          </a>
+          ; זה אחד השירותים של ProfitMargin, העסק של רואה החשבון שמאחורי האתר.
         </p>
 
         <h2 className="text-xl font-semibold text-ink mt-6 mb-2">כיצד להשתמש בכלי התקציב?</h2>

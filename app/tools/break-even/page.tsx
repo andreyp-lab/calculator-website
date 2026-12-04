@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import { CalculatorLayout } from '@/components/calculator/CalculatorLayout';
 import { BreakEvenCalculator } from '@/components/calculators/BreakEvenCalculator';
 import { FAQ } from '@/components/calculator/FAQ';
+import { FINANCE_SERVICE_URL } from '@/lib/data/course-routing';
 
 export const metadata: Metadata = withPageSocialMetadata({
   title: 'מחשבון נקודת איזון 2026 – כמה למכור כדי לכסות הוצאות',
@@ -136,6 +137,19 @@ export default function BreakEvenPage() {
                 <strong>חישוב חד-פעמי</strong> - צריך לעדכן כל רבעון
               </li>
             </ul>
+            <p>
+              בעסק עם כמה מוצרים, קווי פעילות או סניפים, סיווג ההוצאות והעדכון הרבעוני כבר דורשים
+              עבודה שוטפת; מי שאינו מספיק לעשות אותה לבד יכול להיעזר ב
+              <a
+                href={FINANCE_SERVICE_URL}
+                target="_blank"
+                rel="noopener"
+                className="text-gold hover:underline"
+              >
+                מנהל כספים חיצוני
+              </a>{' '}
+              — שירות של ProfitMargin, העסק של כותב העמוד.
+            </p>
 
             <h2>דוגמה מלאה: מסעדה</h2>
             <div className="bg-cream-2 border border-ink/15 p-4 my-4 text-sm">

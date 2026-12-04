@@ -1,6 +1,7 @@
 import { withPageSocialMetadata } from '@/lib/config/site-info';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { INTERIM_CFO_SERVICE_URL } from '@/lib/data/course-routing';
 
 const INSURANCE_RATES = 'https://www.btl.gov.il/Insurance/Rates/Pages/%D7%9C%D7%A2%D7%95%D7%91%D7%93%D7%99%D7%9D%20%D7%A9%D7%9B%D7%99%D7%A8%D7%99%D7%9D.aspx';
 const LABOR_RIGHTS = 'https://www.gov.il/he/departments/ministry_of_labor';
@@ -34,6 +35,7 @@ export default function EmployerCostPage() {
           <li>עלות תפעולית שאינה בתלוש: ציוד, הדרכה, מקום עבודה, גיוס וכיסוי בתקופות היעדרות, לפי צורכי העסק בפועל.</li>
         </ul>
         <p>דמי חופשה, מחלה והפרשות בתקופת היעדרות דורשים טיפול שונה לפי סוג השכר והזכאות. חשבו אותם עם חשב שכר לפני הצגת אומדן ללקוח או קבלת החלטת גיוס.</p>
+        <p>כיסוי בתקופת היעדרות נוגע גם לתפקידי הכספים עצמם: כשחשב או מנהל כספים יוצא לחופשה ארוכה או עוזב לפני שנמצא מחליף, אפשר לגשר על התקופה באמצעות <a href={INTERIM_CFO_SERVICE_URL} target="_blank" rel="noopener" className="text-gold underline">חשב זמני</a> במקום גיוס קבוע בלחץ זמן; שירות כזה ניתן ב־ProfitMargin, העסק של כותב המדריך.</p>
       </section>
 
       <section className="mt-10 space-y-3 leading-relaxed">
