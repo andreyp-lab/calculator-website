@@ -95,7 +95,7 @@ const tools = [
     href: '/tools/loan-eligibility',
     label: 'הלוואה בערבות המדינה',
     icon: Landmark,
-    description: 'מדריך מסלולים, תנאים והגשה באתר הקרן',
+    description: 'מחשבון זכאות: מסלול, סכום מרבי וביטחונות',
     color: 'bg-cream-2 text-ink border-ink/15',
   },
   {

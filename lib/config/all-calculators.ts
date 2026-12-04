@@ -199,6 +199,26 @@ export const allCalculators: CalculatorEntry[] = [
   },
   // נדל"ן ומשכנתא
   {
+    id: 'mortgage-eligibility',
+    title: 'מחשבון זכאות למשכנתא',
+    href: '/real-estate/mortgage-eligibility',
+    category: 'משכנתא ונדל״ן',
+    categoryHref: '/real-estate',
+    description: 'כמה משכנתא אפשר לקבל לפי הכנסה והון עצמי',
+    icon: '🏠',
+    keywords: ['זכאות למשכנתא', 'כמה משכנתא', 'יחס החזר', 'הון עצמי', 'אחוז מימון'],
+  },
+  {
+    id: 'housing-assistance',
+    title: 'מחשבון זכאות משרד השיכון',
+    href: '/real-estate/housing-assistance',
+    category: 'משכנתא ונדל״ן',
+    categoryHref: '/real-estate',
+    description: 'ניקוד זכאות וסכום הלוואה ממשלתית לחסרי דירה',
+    icon: '🏘️',
+    keywords: ['זכאות', 'תעודת זכאות', 'משרד השיכון', 'ניקוד', 'משכנתא לזכאים'],
+  },
+  {
     id: 'mortgage',
     title: 'מחשבון משכנתא',
     href: '/real-estate/mortgage',
@@ -662,11 +682,11 @@ export const allCalculators: CalculatorEntry[] = [
   },
   {
     id: 'loan-eligibility',
-    title: 'מדריך הלוואות בערבות המדינה',
+    title: 'מחשבון זכאות להלוואה בערבות המדינה',
     href: '/tools/loan-eligibility',
     category: 'כלים לבעלי עסקים',
     categoryHref: '/tools',
-    description: 'תנאי המסלולים והנתונים הנדרשים לבדיקת זכאות מול הקרן',
+    description: 'איזה מסלול בקרן כדאי לבדוק, הסכום המרבי והביטחונות',
     icon: '🏦',
     keywords: [
       'הלוואה',

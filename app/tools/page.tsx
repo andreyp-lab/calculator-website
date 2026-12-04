@@ -36,7 +36,7 @@ const STANDALONE_CALCULATORS: Tool[] = [
     href: '/tools/loan-eligibility',
     title: 'הלוואות בערבות מדינה',
     emoji: '🏦',
-    description: 'בדיקת מסלולים, תנאים ומועדי הגשה באתר הרשמי של הקרן',
+    description: 'מחשבון זכאות: איזה מסלול בקרן כדאי לבדוק, הסכום המרבי והביטחונות',
     icon: Landmark,
     features: ['תנאים עדכניים', 'מועדי הגשה', 'קישור לקרן הרשמית'],
   },

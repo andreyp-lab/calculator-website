@@ -186,6 +186,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // ===== מחשבונים: נדל"ן =====
     make('/real-estate/mortgage', 'weekly', 0.95),
+    make('/real-estate/mortgage-eligibility', 'monthly', 0.9, new Date('2026-12-01')),
+    make('/real-estate/housing-assistance', 'monthly', 0.9, new Date('2026-12-01')),
     make('/real-estate/mortgage-optimizer', 'weekly', 0.98), // הדגל
     make('/real-estate/purchase-tax', 'monthly', 0.90),
     make('/real-estate/arnona', 'monthly', 0.90, new Date('2026-11-20')),

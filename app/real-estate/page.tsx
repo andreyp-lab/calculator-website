@@ -31,6 +31,20 @@ const calculators = [
     badge: undefined as string | undefined,
   },
   {
+    title: 'מחשבון זכאות למשכנתא',
+    description: 'כמה משכנתא ואיזה מחיר דירה מתאימים להכנסה ולהון העצמי',
+    href: '/real-estate/mortgage-eligibility',
+    available: true,
+    badge: undefined as string | undefined,
+  },
+  {
+    title: 'זכאות משרד השיכון',
+    description: 'ניקוד וסכום הלוואת הזכאות לחסרי דירה',
+    href: '/real-estate/housing-assistance',
+    available: true,
+    badge: undefined as string | undefined,
+  },
+  {
     title: 'מדריך להשוואת תמהילי משכנתא',
     description: 'מה לבדוק בכל מסלול ובהצעות שקיבלתם מהבנקים',
     href: '/real-estate/mortgage-optimizer',

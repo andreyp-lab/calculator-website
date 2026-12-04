@@ -14,7 +14,9 @@ const tools = [
   { href: '/real-estate/mortgage-optimizer', title: 'מדריך להשוואת תמהילי משכנתא', description: 'רשימת הנתונים שצריך לבדוק בכל מסלול ובכל הצעה של בנק.' },
   { href: '/savings/personal-loan', title: 'הלוואה אישית', description: 'בדיקת החזרים והצעות מימון לפי תנאי ההלוואה.' },
   { href: '/savings/loan-repayment', title: 'אומדן החזר הלוואה', description: 'חישוב הלוואה אחת בריבית קבועה ולא צמודה, לפי הסכום, הריבית והתקופה שתזינו.' },
-  { href: '/tools/loan-eligibility', title: 'הלוואה בערבות המדינה', description: 'מדריך למסלולים, לתנאים ולמסמכים, עם הפניה לאתר הרשמי של הקרן.' },
+  { href: '/real-estate/mortgage-eligibility', title: 'זכאות למשכנתא', description: 'כמה משכנתא ואיזה מחיר דירה מתאימים להכנסה ולהון העצמי.' },
+  { href: '/real-estate/housing-assistance', title: 'זכאות משרד השיכון', description: 'ניקוד וסכום הלוואת הזכאות לחסרי דירה.' },
+  { href: '/tools/loan-eligibility', title: 'הלוואה בערבות המדינה', description: 'מחשבון למסלול, לסכום ולביטחונות, עם הפניה לאתר הרשמי של הקרן.' },
 ];
 
 export default function LoansPage() {
