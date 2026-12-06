@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { AuthorBox } from '@/components/calculator/AuthorBox';
 import { Breadcrumbs } from '@/components/calculator/Breadcrumbs';
+import { CourseCTA } from '@/components/marketing/CourseCTA';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
 
 const PAGE_PATH = '/employee-rights/work-grant/couples';
@@ -88,6 +89,8 @@ export default function WorkGrantCouplesPage() {
           </p>
         </section>
 
+        <CourseCTA slot="start" />
+
         <div className="prose prose-lg max-w-none text-ink leading-relaxed">
           <h2>בקשה אישית, חישוב שמתחשב במשק הבית</h2>
           <p>
@@ -129,6 +132,11 @@ export default function WorkGrantCouplesPage() {
             <Link href="/employee-rights/work-grant/amount">איך מחושב מענק עבודה</Link>.
           </p>
 
+        </div>
+
+        <CourseCTA slot="middle" />
+
+        <div className="prose prose-lg max-w-none text-ink leading-relaxed">
           <h2>כאשר אחד שכיר והשני עצמאי</h2>
           <p>
             השוני באופן ההעסקה אינו מונע בדיקה. השכיר מדווח על הכנסת העבודה שלו, והעצמאי
@@ -194,6 +202,8 @@ export default function WorkGrantCouplesPage() {
             </section>
           ))}
         </div>
+
+        <CourseCTA slot="end" />
 
         <aside className="my-10 border border-amber-300 bg-amber-50 p-5 text-sm leading-relaxed text-ink/80">
           המידע כללי ואינו ייעוץ מס. אין בו קביעה כי אחד מבני הזוג או שניהם זכאים. רשות המסים

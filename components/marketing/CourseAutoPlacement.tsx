@@ -6,8 +6,6 @@ import { usePathname } from 'next/navigation';
 import { CourseCTA, type CourseSlot } from './CourseCTA';
 import { pickHeadingIndex } from '@/lib/data/course-placement';
 
-/** מעל אורך זה (במילים) עמוד נחשב טקסט ארוך ומקבל גם באנר התחלה ואמצע. */
-const LONG_PAGE_WORDS = 800;
 const SKIP_PATHS = /^\/(privacy|terms|accessibility|contact)(\/|$)/;
 const SKIP_ANCESTORS = 'nav, aside, form, li, a, table, details, .answer-box, [data-course-slot], [role="tabpanel"]';
 
@@ -49,35 +47,60 @@ export function CourseAutoPlacement() {
     const timer = window.setTimeout(() => {
       const main = document.getElementById('main-content');
       if (!main) return;
-      const text = main.innerText;
-      if (text.split(/\s+/).length < LONG_PAGE_WORDS) return;
-
       const mainTop = main.getBoundingClientRect().top;
       const height = main.scrollHeight;
       const ratio = (element: Element) => (element.getBoundingClientRect().top - mainTop) / height;
       const existing = Array.from(main.querySelectorAll('[data-course-slot]:not([data-course-global])')).map(ratio);
 
-      const candidates = Array.from(main.querySelectorAll('h2'))
-        .filter((heading) => !heading.closest(SKIP_ANCESTORS))
-        .map((heading) => insertionPoint(heading, main))
-        .filter((point): point is Element => point !== null)
-        .filter((point) => point.getBoundingClientRect().top > window.innerHeight);
-      const ratios = candidates.map(ratio);
+      const findHeadings = (selector: string) =>
+        Array.from(main.querySelectorAll(selector))
+          .filter((heading) => !heading.closest(SKIP_ANCESTORS))
+          .map((heading) => ({ before: insertionPoint(heading, main) }))
+          .filter((c): c is { before: Element } => c.before !== null);
+      // עמוד בלי כותרות h2 (כלי קצר): כותרות h3 משמשות עוגן לבאנר האמצע.
+      let headings = findHeadings('h2');
+      if (headings.length === 0) headings = findHeadings('h3');
+      const below = headings.filter((c) => c.before.getBoundingClientRect().top > window.innerHeight);
 
       const hosts: Host[] = [];
       const taken = [...existing];
-      for (const slot of ['start', 'middle'] as const) {
-        const index = pickHeadingIndex(slot, ratios, taken);
-        if (index === null) continue;
-        const target = candidates[index];
+      const place = (slot: 'start' | 'middle', where: Element, position: 'before' | 'after', at: number) => {
         const node = document.createElement('div');
         node.dataset.courseHost = slot;
         // רוחב קריא גם כשהעוטף רחב מעמודת הטקסט.
         node.className = 'mx-auto w-full max-w-4xl';
-        target.parentElement?.insertBefore(node, target);
+        if (position === 'before') where.parentElement?.insertBefore(node, where);
+        else where.parentElement?.insertBefore(node, where.nextSibling);
         created.push(node);
-        taken.push(ratios[index]);
+        taken.push(at);
         hosts.push({ slot, node });
+      };
+
+      // התחלה: מיד אחרי הכותרת הראשית, כדי שיראו אותו בכניסה לעמוד.
+      if (!existing.some((at) => at <= 0.25)) {
+        const h1 = main.querySelector('h1');
+        if (h1) {
+          const point = insertionPoint(h1, main);
+          const anchor = (point && point.closest('header')) || point || h1;
+          const parent = anchor.parentElement;
+          const style = parent ? window.getComputedStyle(parent) : null;
+          const rowLayout = style && (style.display.includes('grid') || (style.display.includes('flex') && !style.flexDirection.startsWith('column')));
+          if (parent && !rowLayout) place('start', anchor, 'after', ratio(anchor));
+        }
+      }
+
+      // אמצע: כותרת קרובה לאמצע העמוד; בעמוד קצר גם אם היא מחוץ לטווח המועדף.
+      const pickIn = (list: typeof headings, relaxed: boolean) =>
+        pickHeadingIndex('middle', list.map((c) => ratio(c.before)), taken, relaxed);
+      let chosen: Element | null = null;
+      const strict = pickIn(below, false);
+      if (strict !== null) chosen = below[strict].before;
+      else {
+        const loose = pickIn(headings, true);
+        if (loose !== null) chosen = headings[loose].before;
+      }
+      if (chosen && !taken.some((at) => Math.abs(at - ratio(chosen as Element)) < 0.1)) {
+        place('middle', chosen, 'before', ratio(chosen));
       }
       setPlaced({ path: pathname, hosts });
     }, 300);

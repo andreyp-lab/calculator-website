@@ -14,13 +14,15 @@ export function pickHeadingIndex(
   slot: keyof typeof RULES,
   headings: readonly number[],
   existing: readonly number[],
+  /** בעמוד קצר אין כותרת בטווח המועדף: בוחרים את הקרובה ביותר ליעד. */
+  relaxed = false,
 ): number | null {
   const rule = RULES[slot];
   if (existing.some((at) => at >= rule.covered[0] && at <= rule.covered[1])) return null;
 
   let best: number | null = null;
   headings.forEach((at, index) => {
-    if (at < rule.window[0] || at > rule.window[1]) return;
+    if (!relaxed && (at < rule.window[0] || at > rule.window[1])) return;
     if (existing.some((other) => Math.abs(other - at) < MIN_GAP)) return;
     if (best === null || Math.abs(at - rule.target) < Math.abs(headings[best] - rule.target)) best = index;
   });
