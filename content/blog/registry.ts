@@ -745,6 +745,153 @@ export const blogPosts: BlogPost[] = [
     },
     related: ['bituach-leumi-self-employed-deep-dive', 'pension-self-employed-11-percent', 'year-end-tax-planning-self-employed'],
   },
+
+  // ===== מאמרים חדשים (2026-12-09) =====
+  {
+    slug: 'israel-invoice-allocation-number-2026',
+    title: 'חשבונית ישראל ומספר הקצאה: מתי נדרש ב־2026',
+    description:
+      'מהו מספר הקצאה, מתי הוא תנאי לניכוי מס תשומות, מה הסף בכל תקופה ב־2026 ואיך מבקשים אותו מרשות המסים.',
+    category: 'עצמאיים',
+    readTime: '7 דקות',
+    date: '2026-12-09',
+    featured: false,
+    relatedCalculator: {
+      href: '/self-employed/vat',
+      label: 'מחשבון מע"מ',
+    },
+    related: ['vat-complete-guide-israel', 'tax-advances-self-employed-survival'],
+  },
+  {
+    slug: 'cash-transaction-limits-israel',
+    title: 'חוק צמצום השימוש במזומן: תקרות ועיצומים',
+    description:
+      'מה קובע החוק לצמצום השימוש במזומן: תקרות תשלום, מי חייב, עיצומים כספיים והשלכות מס, עם הפניה למקורות רשמיים.',
+    category: 'עצמאיים',
+    readTime: '8 דקות',
+    date: '2026-12-09',
+    featured: false,
+    related: ['vat-complete-guide-israel', 'year-end-tax-planning-self-employed'],
+  },
+  {
+    slug: 'declaration-of-capital-israel',
+    title: 'הצהרת הון: מי חייב, מה כוללת ומתי מגישים',
+    description:
+      'הצהרת הון לפי דרישת פקיד שומה: מה מצהירים, תוך כמה ימים מגישים, האם עוסק פטור חייב, והגשה מקוונת מ־2027.',
+    category: 'מיסוי אישי',
+    readTime: '7 דקות',
+    date: '2026-12-09',
+    featured: false,
+    related: ['annual-tax-report-1301', 'tax-refund-complete-guide-2026'],
+  },
+  {
+    slug: 'shareholder-loan-and-debit-balance',
+    title: 'הלוואת בעלים ויתרת חובה של בעל מניות בחברה',
+    description:
+      'ההבדל בין הלוואה מבעל מניות לחברה לבין יתרת חובה שלו, ריבית לפי סעיפים 3(ט) ו־3(י) לפקודה, תיעוד והשלכות מס.',
+    category: 'עצמאיים',
+    readTime: '7 דקות',
+    date: '2026-12-09',
+    featured: false,
+    relatedCalculator: {
+      href: '/self-employed/dividend-vs-salary',
+      label: 'דיבידנד מול שכר',
+    },
+    related: ['company-vs-self-employed-ultimate-guide', 'annual-tax-report-1301'],
+  },
+  {
+    slug: 'casual-transaction-israel',
+    title: 'עסקת אקראי: מע"מ, מס הכנסה ודיווח',
+    description:
+      'מהי עסקת אקראי לפי חוק מע"מ ופקודת מס הכנסה, מתי היא חלה, איך מדווחים עליה ואילו שאלות כדאי לבדוק לפני מכירה חד־פעמית.',
+    category: 'עצמאיים',
+    readTime: '7 דקות',
+    date: '2026-12-09',
+    featured: false,
+    relatedCalculator: {
+      href: '/self-employed/vat',
+      label: 'מחשבון מע"מ',
+    },
+    related: ['vat-complete-guide-israel', 'capital-gains-tax-property-2026', 'income-tax-brackets-2026-complete-guide'],
+  },
+  {
+    slug: 'voluntary-disclosure-tax-israel',
+    title: 'גילוי מרצון ברשות המסים: מהו, מי יכול ומה צריך לבדוק',
+    description:
+      'הסבר על הליך הגילוי מרצון של רשות המסים: מטרתו, תנאי הסף, מסלולים, תוקף הנוהל האחרון ומה כדאי לברר לפני פנייה.',
+    category: 'מיסוי אישי',
+    readTime: '7 דקות',
+    date: '2026-12-09',
+    featured: false,
+    related: ['annual-tax-report-1301', 'tax-refund-complete-guide-2026', 'tax-changes-2026'],
+  },
+  {
+    slug: 'employee-holiday-gifts-tax-israel',
+    title: 'מתנות לעובדים בחגים: מתי המתנה חייבת במס',
+    description:
+      'מתי מתנה, שובר או כרטיס מתנה לעובד נחשבים שכר, מה תקרת המתנות בתקנות, איך מעריכים שווי ומה המעסיק יכול לנכות.',
+    category: 'זכויות עובדים',
+    readTime: '7 דקות',
+    date: '2026-12-09',
+    featured: false,
+    related: ['employee-rights-israel-2026', 'salary-net-2026-complete-guide', 'recreation-pay-2026'],
+  },
+  {
+    slug: 'double-entry-bookkeeping-cash-vs-accrual',
+    title: 'הנהלת חשבונות כפולה, בסיס מזומן ובסיס מצטבר',
+    description:
+      'ההבדל בין הנהלת חשבונות כפולה לפשוטה ובין בסיס מזומן למצטבר, מי חייב בניהול ספרים לפי הדין ומה זה משנה למע"מ ולמס הכנסה.',
+    category: 'עצמאיים',
+    readTime: '7 דקות',
+    date: '2026-12-09',
+    featured: false,
+    relatedCalculator: {
+      href: '/business-start/bookkeeping-method',
+      label: 'בחירת שיטת הנהלת חשבונות',
+    },
+    related: ['financial-statements-basics-small-business', 'cash-flow-forecast-business', 'osek-zaair-israel'],
+  },
+  {
+    slug: 'financial-statements-basics-small-business',
+    title: 'דוחות כספיים לעסק קטן: איך קוראים אותם',
+    description:
+      'מאזן בוחן, דוח רווח והפסד, מאזן, רכוש קבוע ופחת: מה כל אחד מראה, דוגמה מספרית להמחשה ואיך בעל עסק קורא את הדוחות.',
+    category: 'עצמאיים',
+    readTime: '7 דקות',
+    date: '2026-12-09',
+    featured: false,
+    relatedCalculator: {
+      href: '/tools/financial-analysis',
+      label: 'ניתוח פיננסי לעסק',
+    },
+    related: ['double-entry-bookkeeping-cash-vs-accrual', 'business-budget-planning-2026', 'cash-flow-forecast-business'],
+  },
+  {
+    slug: 'osek-zaair-israel',
+    title: 'עוסק זעיר בישראל: מי זכאי ומה ההבדל מעוסק פטור',
+    description:
+      'מהו בעל עסק זעיר במס הכנסה, מי זכאי, אילו מגבלות חלות ובמה זה שונה מעוסק פטור במע"מ.',
+    category: 'עצמאיים',
+    readTime: '7 דקות',
+    date: '2026-12-09',
+    featured: false,
+    relatedCalculator: {
+      href: '/self-employed/osek-comparison',
+      label: 'השוואת עוסק פטור ומורשה',
+    },
+    related: ['double-entry-bookkeeping-cash-vs-accrual', 'company-vs-self-employed-ultimate-guide'],
+  },
+  {
+    slug: 'nonprofit-and-public-benefit-company',
+    title: 'עמותה או חברה לתועלת הציבור (חל"צ): ההבדלים',
+    description:
+      'עמותה מול חל"צ: רישום, מבנה, דיווח, ניהול ספרים ומיסוי בסיסי, עם הפניות למקורות הרשמיים.',
+    category: 'עצמאיים',
+    readTime: '7 דקות',
+    date: '2026-12-09',
+    featured: false,
+    related: ['double-entry-bookkeeping-cash-vs-accrual', 'financial-statements-basics-small-business', 'company-vs-self-employed-ultimate-guide'],
+  },
 ];
 
 // ===== עזרים =====
