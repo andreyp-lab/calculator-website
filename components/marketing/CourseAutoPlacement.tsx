@@ -80,8 +80,16 @@ export function CourseAutoPlacement() {
       if (!existing.some((at) => at <= 0.25)) {
         const h1 = main.querySelector('h1');
         if (h1) {
-          const point = insertionPoint(h1, main);
-          const anchor = (point && point.closest('header')) || point || h1;
+          // אחרי כותרת העמוד: אחרי ה-header שעוטף אותה, ובמאמר בלי header, אחרי פסקת הפתיחה.
+          // לא עולים מעבר לכך (כותרת שפותחת את כל הגוף הייתה מציבה את הבאנר בסוף העמוד).
+          const wrapper = h1.closest('header');
+          let anchor: Element = wrapper && main.contains(wrapper) ? wrapper : h1;
+          if (anchor === h1) {
+            let next = h1.nextElementSibling;
+            while (next && next.tagName !== 'P') next = next.nextElementSibling;
+            if (next) anchor = next;
+          }
+          if (ratio(anchor) > 0.3) anchor = h1;
           const parent = anchor.parentElement;
           const style = parent ? window.getComputedStyle(parent) : null;
           const rowLayout = style && (style.display.includes('grid') || (style.display.includes('flex') && !style.flexDirection.startsWith('column')));
