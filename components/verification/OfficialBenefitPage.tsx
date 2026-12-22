@@ -8,11 +8,13 @@ interface OfficialBenefitPageProps {
   sourceLabel: string;
   details: string[];
   related?: { href: string; label: string }[];
+  /** תוכן שמוצג מיד אחרי הפתיח, לפני ההפניה למקור הרשמי (למשל תיבת מועדים). */
+  notice?: ReactNode;
   children?: ReactNode;
 }
 
 /** A source-first page for benefits whose personal entitlement cannot be calculated from the available inputs. */
-export function OfficialBenefitPage({ title, description, sourceUrl, sourceLabel, details, related = [], children }: OfficialBenefitPageProps) {
+export function OfficialBenefitPage({ title, description, sourceUrl, sourceLabel, details, related = [], notice, children }: OfficialBenefitPageProps) {
   return (
     <main dir="rtl" className="mx-auto max-w-4xl px-5 py-12 text-ink">
       <nav aria-label="פירורי לחם" className="mb-8 text-sm text-ink/60">
@@ -20,6 +22,7 @@ export function OfficialBenefitPage({ title, description, sourceUrl, sourceLabel
       </nav>
       <h1 className="mb-5 text-3xl font-bold md:text-4xl">{title}</h1>
       <p className="mb-7 text-lg leading-relaxed">{description}</p>
+      {notice}
       <div className="border-r-4 border-gold bg-cream-2 p-6">
         <h2 className="mb-3 text-xl font-bold">בדיקה אישית במקור הרשמי</h2>
         <p className="mb-5 leading-relaxed">הסכום והזכאות תלויים בנתונים האישיים ובתקופת הזכאות. לבדיקת סכום מעודכן השתמשו בשירות הרשמי של הרשות המטפלת.</p>

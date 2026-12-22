@@ -12,11 +12,16 @@ const OFFICIAL_APPLICATION = 'https://www.gov.il/he/service/submitting-an-online
 export const metadata: Metadata = withPageSocialMetadata({
   title: 'בדיקת סטטוס מענק עבודה: כך עוקבים אחרי הבקשה',
   description:
-    'איך בודקים סטטוס של בקשה למענק עבודה, אילו פרטים נדרשים, כמה זמן נמשכת הבדיקה ומה עושים כשחסר מספר תביעה או מסמך.',
+    'איך בודקים סטטוס של בקשה למענק עבודה (מס הכנסה שלילי), אילו פרטים נדרשים, כמה זמן נמשכת הבדיקה ומה עושים כשחסר מספר תביעה.',
   alternates: { canonical: PAGE_PATH },
 });
 
 const faqs = [
+  {
+    question: 'איך בודקים מצב בקשה למס הכנסה שלילי?',
+    answer:
+      'מס הכנסה שלילי הוא שם נוסף למענק עבודה, ולכן הבדיקה נעשית באותו שירות של רשות המסים: בירור מצב הטיפול בבקשה למענק עבודה, עם מספר תעודת זהות ומספר התביעה.',
+  },
   {
     question: 'אילו פרטים צריך לבדיקת סטטוס מענק עבודה?',
     answer:
@@ -68,9 +73,10 @@ export default function WorkGrantStatusPage() {
           <p className="text-lg leading-relaxed text-ink/75">
             לאחר ההגשה אפשר לברר את מצב הטיפול באופן מקוון באמצעות מספר תעודת הזהות ומספר
             התביעה. הסטטוס עוזר להבין אם הבקשה בטיפול, אם נדרשת השלמה או אם התקבלה החלטה.
+            מי שמכיר את המענק בשם ״מס הכנסה שלילי״ בודק את הסטטוס באותו שירות בדיוק.
           </p>
           <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-gold">
-            עודכן לאחרונה: <time dateTime="2026-10-24">24.10.2026</time>
+            עודכן לאחרונה: <time dateTime="2026-12-22">22.12.2026</time>
           </p>
         </header>
 

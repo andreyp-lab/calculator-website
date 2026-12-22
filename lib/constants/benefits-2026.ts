@@ -46,6 +46,19 @@ export const WORK_GRANT_2025 = {
   sourceUrl: 'https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf',
 } as const;
 
+/**
+ * מועדים אחרונים להגשת בקשה מקוונת למענק עבודה, לפי שנת מס.
+ * מקור: דף השירות של רשות המסים (עודכן 20.8.2026, נקרא 22.12.2026):
+ * "לשנת המס 2024 - ניתנת להגשה עד לתאריך 31.12.26. לשנת המס 2025 - עד לתאריך 31.12.2027".
+ * כשנפתחת שנת מס חדשה מוסיפים שורה; שנה שמועדה עבר מוסתרת אוטומטית בתצוגה.
+ */
+/** המועדים חלים על הגשה מקוונת בלבד; להגשה בדואר המקור אינו מציין מועד. */
+export const WORK_GRANT_CLAIM_DEADLINES = [
+  { label: 'שנת המס 2024', deadline: '2026-12-31' },
+  { label: 'שנת המס 2025', deadline: WORK_GRANT_2025.claimDeadline },
+] as const;
+export const WORK_GRANT_CLAIM_SOURCE_URL = 'https://www.gov.il/he/service/submitting-an-online-claim-for-job-grant';
+
 /** שווי שימוש חודשי לרכב שנרשם לפני 1.1.2010, לפי קבוצת מחיר (לוח עזר 2026). */
 export const COMPANY_CAR_PRE_2010_MONTHLY = [3_220, 3_490, 4_490, 5_390, 7_450, 9_660, 12_430] as const;
 

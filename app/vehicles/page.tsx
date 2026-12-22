@@ -4,7 +4,9 @@ import { Metadata } from 'next';
 import { ArrowLeft, Calculator } from 'lucide-react';
 import { Breadcrumbs } from '@/components/calculator/Breadcrumbs';
 import { FAQ } from '@/components/calculator/FAQ';
-import { MACRO_DATA } from '@/lib/data/macroeconomic-data';
+import { MACRO_DATA, formatShortDate } from '@/lib/data/macroeconomic-data';
+
+const FUEL_FROM = formatShortDate(MACRO_DATA.fuelPrices.effectiveFrom);
 
 export const metadata: Metadata = withPageSocialMetadata({
   alternates: { canonical: '/vehicles' },
@@ -87,7 +89,7 @@ const faqItems = [
   {
     question: 'כמה עולה דלק לחודש בישראל?',
     answer:
-      `מחיר הבנזין 95 המרבי בשירות עצמי, החל ב־1.10.2026, הוא ${MACRO_DATA.fuelPrices.gasoline95} ₪ לליטר. מחיר הסולר משתנה ואינו מחיר בפיקוח. רכב שצורך 7 ליטר ל־100 ק"מ ונוסע 1,500 ק"מ בחודש צורך כ־105 ליטר — עלות של כ־${Math.round(105 * MACRO_DATA.fuelPrices.gasoline95)} ₪ לפי מחיר הבנזין הזה.`,
+      `מחיר הבנזין 95 המרבי בשירות עצמי, החל ב־${FUEL_FROM}, הוא ${MACRO_DATA.fuelPrices.gasoline95} ₪ לליטר. מחיר הסולר משתנה ואינו מחיר בפיקוח. רכב שצורך 7 ליטר ל־100 ק"מ ונוסע 1,500 ק"מ בחודש צורך כ־105 ליטר — עלות של כ־${Math.round(105 * MACRO_DATA.fuelPrices.gasoline95)} ₪ לפי מחיר הבנזין הזה.`,
   },
   {
     question: 'ליסינג פרטי או קניית רכב — מה משתלם יותר?',
@@ -174,7 +176,7 @@ export default function VehiclesPage() {
 
           <h2>עלות דלק חודשית</h2>
           <p>
-            מחיר מרבי לבנזין 95 בשירות עצמי מ־1.10.2026: {MACRO_DATA.fuelPrices.gasoline95} ₪ לליטר.
+            מחיר מרבי לבנזין 95 בשירות עצמי מ־{FUEL_FROM}: {MACRO_DATA.fuelPrices.gasoline95} ₪ לליטר.
             מחיר סולר משתנה בין תחנות, והערך במחשבונים הוא הנחת דוגמה. ההוצאה שלכם תלויה בצריכת הרכב ובמספר
             הקילומטרים שאתם נוסעים.{' '}
             <Link href="/vehicles/fuel-cost">מחשבון עלות הדלק</Link> מחשב את ההוצאה החודשית

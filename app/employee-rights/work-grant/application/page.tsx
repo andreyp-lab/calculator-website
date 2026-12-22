@@ -4,6 +4,11 @@ import Link from 'next/link';
 import { AuthorBox } from '@/components/calculator/AuthorBox';
 import { Breadcrumbs } from '@/components/calculator/Breadcrumbs';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
+import { ClaimDeadlineNotice } from '@/components/verification/ClaimDeadlineNotice';
+import { WORK_GRANT_CLAIM_DEADLINES, WORK_GRANT_CLAIM_SOURCE_URL } from '@/lib/constants/benefits-2026';
+
+// תיבת המועדים נגזרת מהתאריך בזמן הרינדור; ISR של 6 שעות מסיר מועד שעבר בלי פריסה מחדש.
+export const revalidate = 21600;
 
 const PAGE_PATH = '/employee-rights/work-grant/application';
 const OFFICIAL_APPLICATION = 'https://www.gov.il/he/service/submitting-an-online-claim-for-job-grant';
@@ -12,7 +17,7 @@ const OFFICIAL_STATUS = 'https://www.gov.il/he/service/check-status-for-job-gran
 export const metadata: Metadata = withPageSocialMetadata({
   title: 'הגשת בקשה למענק עבודה: מדריך שלב אחר שלב',
   description:
-    'איך מגישים בקשה למענק עבודה באינטרנט או בדואר, מה להכין, מה לשמור ואיך ממשיכים למעקב בשירות הרשמי של רשות המסים.',
+    'איך מגישים בקשה למענק עבודה (מס הכנסה שלילי) באינטרנט או בדואר, מה המועד האחרון לכל שנת מס, מה להכין ואיך ממשיכים למעקב.',
   alternates: { canonical: PAGE_PATH },
 });
 
@@ -31,6 +36,11 @@ const faqs = [
     question: 'מה חשוב לשמור בסיום ההגשה?',
     answer:
       'את מספר טופס התביעה או מספר הבקשה. הוא נדרש לבדיקת מצב הטיפול יחד עם מספר תעודת הזהות.',
+  },
+  {
+    question: 'האם הגשת בקשה למס הכנסה שלילי שונה מהגשת מענק עבודה?',
+    answer:
+      'לא. מס הכנסה שלילי הוא שם נוסף למענק עבודה, והבקשה מוגשת באותו שירות מקוון של רשות המסים. הגשה בסניפי הדואר אפשרית בתנאים ובמועדים שרשות המסים מפרסמת.',
   },
   {
     question: 'האם צריך להגיש בקשה בכל שנה?',
@@ -68,9 +78,10 @@ export default function WorkGrantApplicationPage() {
           <p className="text-lg leading-relaxed text-ink/75">
             מגישים בקשה אישית לשנת מס מסוימת בשירות המקוון של רשות המסים או, לפי ההנחיות
             הרשמיות, בסניפי ובסוכנויות הדואר. בסיום שומרים את מספר התביעה לצורך מעקב.
+            זה אותו תהליך בדיוק גם אם אתם מכירים את המענק בשם ״מס הכנסה שלילי״.
           </p>
           <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-gold">
-            עודכן לאחרונה: <time dateTime="2026-10-24">24.10.2026</time>
+            עודכן לאחרונה: <time dateTime="2026-12-22">22.12.2026</time>
           </p>
         </header>
 
@@ -85,13 +96,22 @@ export default function WorkGrantApplicationPage() {
           </p>
         </section>
 
+        <ClaimDeadlineNotice
+        heading="עד מתי אפשר להגיש בקשה מקוונת למענק עבודה?"
+        note={<>המועדים מתייחסים להגשה מקוונת. להגשה בסניפי הדואר עשויים לחול תנאים ומועדים אחרים; בדקו אותם בשירות הרשמי או במוקד רשות המסים לפני שאתם מגיעים לסניף.</>}
+        items={WORK_GRANT_CLAIM_DEADLINES}
+        sourceUrl={WORK_GRANT_CLAIM_SOURCE_URL}
+        sourceLabel="שירות הגשת הבקשה של רשות המסים"
+      />
+
         <div className="prose prose-lg max-w-none text-ink leading-relaxed">
           <h2>לפני שמתחילים: בודקים שנה ולא רק זכאות כללית</h2>
           <p>
             בקשה למענק עבודה אינה בקשה פתוחה לכל התקופות. היא מתייחסת לשנת זכאות מוגדרת,
             וההכנסות, מספר הילדים, המצב המשפחתי ותנאים נוספים נבדקים באותה שנה. לכן הצעד
-            הראשון הוא לבדוק בדף הרשמי אילו שנות מס פתוחות להגשה ומה המועד האחרון לכל אחת.
-            המועדים משתנים, ולכן אין להסתמך על צילום מסך או כתבה ישנה.
+            הראשון הוא לבדוק ב<a href={OFFICIAL_APPLICATION} target="_blank" rel="noreferrer">שירות ההגשה של רשות המסים</a> אילו
+            שנות מס פתוחות להגשה ומה המועד האחרון לכל אחת. המועדים משתנים משנה לשנה, ולכן אין
+            להסתמך על צילום מסך או כתבה ישנה.
           </p>
           <p>
             אם עדיין לא בדקתם התאמה בסיסית, התחילו בדף <Link href="/employee-rights/work-grant/eligibility">זכאות למענק עבודה</Link>.

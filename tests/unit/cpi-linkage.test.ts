@@ -40,13 +40,15 @@ describe('cpi helpers', () => {
   });
 
   it('Oct 2026 expressed in older bases matches the values CBS shows', () => {
-    expect(CPI_VALUES[CPI_LAST_MONTH] * 1.074).toBeCloseTo(112.9848, 4);
-    expect(CPI_VALUES[CPI_LAST_MONTH] * 1.074 * 1.059).toBeCloseTo(119.6509, 3);
+    expect(CPI_VALUES['2026-10'] * 1.074).toBeCloseTo(112.9848, 4);
+    expect(CPI_VALUES['2026-10'] * 1.074 * 1.059).toBeCloseTo(119.6509, 3);
     expect(indexIn2018Terms('2026-10')).toBeCloseTo(120.0099, 3);
   });
 
   it('supported date range follows the data', () => {
-    expect(supportedDateRange()).toEqual({ min: '2020-03', max: '2026-12' });
+    expect(CPI_LAST_MONTH).toBe('2026-11');
+    expect(CPI_VALUES[CPI_LAST_MONTH]).toBe(105.0);
+    expect(supportedDateRange()).toEqual({ min: '2020-03', max: '2027-01' });
   });
 });
 
@@ -94,7 +96,7 @@ describe('linkToCpi — matches the official CBS calculator', () => {
 
   it('returns null outside the data or for bad input', () => {
     expect(linkToCpi({ amount: 1000, fromMonth: '2020-02', toMonth: '2026-03' })).toBeNull(); // index 2019-12 missing
-    expect(linkToCpi({ amount: 1000, fromMonth: '2020-03', toMonth: '2027-01' })).toBeNull(); // index 2026-11 missing
+    expect(linkToCpi({ amount: 1000, fromMonth: '2020-03', toMonth: '2027-02' })).toBeNull(); // index 2026-12 missing
     expect(linkToCpi({ amount: -5, fromMonth: '2020-03', toMonth: '2026-03' })).toBeNull();
     expect(linkToCpi({ amount: 5, fromMonth: '2020-3', toMonth: '2026-03' })).toBeNull();
     expect(linkToCpi({ amount: NaN, fromMonth: '2020-03', toMonth: '2026-03' })).toBeNull();

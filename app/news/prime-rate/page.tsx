@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { ExternalLink, Calendar, TrendingDown, Home } from 'lucide-react';
 import { Breadcrumbs } from '@/components/calculator/Breadcrumbs';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
-import { MACRO_DATA, formatHebrewDate, daysUntilNextDecision } from '@/lib/data/macroeconomic-data';
+import { MACRO_DATA, formatHebrewDate, getNextScheduledDecision } from '@/lib/data/macroeconomic-data';
+import { DaysLeft } from '@/components/verification/DaysLeft';
 import { PrimeRateChart } from './PrimeRateChart';
 
 export const revalidate = 21600; // ISR: 6 שעות
@@ -38,7 +39,7 @@ const datasetSchema = {
   description: `ריבית הפריים העדכנית בישראל: ${MACRO_DATA.primeRate.value}% (ריבית בנק ישראל ${MACRO_DATA.primeRate.boiBaseRate}% + מרווח ${MACRO_DATA.primeRate.bankSpread}%)`,
   url: 'https://cheshbonai.co.il/news/prime-rate',
   inLanguage: 'he-IL',
-  temporalCoverage: '2025-08/2026-09',
+  temporalCoverage: `${MACRO_DATA.primeRate.historicalRates[0].month}/${MACRO_DATA.primeRate.historicalRates[MACRO_DATA.primeRate.historicalRates.length - 1].month}`,
   creator: {
     '@type': 'Organization',
     name: 'חשבונאי',
@@ -52,9 +53,12 @@ const datasetSchema = {
 };
 
 export default function PrimeRatePage() {
-  const daysLeft = daysUntilNextDecision();
-  const { value, boiBaseRate, bankSpread, lastUpdated, sourceUrl, nextScheduledDecision, historicalRates } =
+  const { value, boiBaseRate, bankSpread, lastUpdated, sourceUrl, scheduledDecisions, scheduledDecisionsUrl, historicalRates } =
     MACRO_DATA.primeRate;
+  // המועד הבא נגזר מהלוח הרשמי בזמן הרינדור (ISR), כך שמועד שעבר אינו מוצג.
+  // ספירת הימים עצמה מחושבת בדפדפן (DaysLeft), כדי שעותק מהמטמון לא יציג ספירה מיושנת.
+  const nextDecision = getNextScheduledDecision();
+  const laterDecisions = nextDecision ? scheduledDecisions.filter((date) => date > nextDecision) : [];
 
   // חישוב דוגמה: ריבית על משכנתא פריים של 1M ₪
   const exampleLoan = 1_000_000;
@@ -92,11 +96,15 @@ export default function PrimeRatePage() {
                   <time dateTime={lastUpdated}>{formatHebrewDate(lastUpdated)}</time>
                 </p>
               </div>
-              <div className="bg-cream/10 px-5 py-4">
-                <p className="text-gold-light text-xs mb-1">החלטה הבאה</p>
-                <p className="font-semibold text-sm">{formatHebrewDate(nextScheduledDecision)}</p>
-                <p className="text-gold-light text-xs mt-1">בעוד {daysLeft} ימים</p>
-              </div>
+              {nextDecision && (
+                <div className="bg-cream/10 px-5 py-4">
+                  <p className="text-gold-light text-xs mb-1">החלטה הבאה</p>
+                  <p className="font-semibold text-sm">
+                    <time dateTime={nextDecision}>{formatHebrewDate(nextDecision)}</time>
+                  </p>
+                  <p className="text-gold-light text-xs mt-1"><DaysLeft date={nextDecision} mode="upcoming" /></p>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -134,9 +142,27 @@ export default function PrimeRatePage() {
           </div>
           <div>
             <h3 className="font-bold text-amber-900 mb-1">ההחלטה הבאה של בנק ישראל</h3>
-            <p className="text-amber-800 text-sm">
-              הוועדה המוניטרית תתכנס ב-{formatHebrewDate(nextScheduledDecision)} — בעוד{' '}
-              <strong>{daysLeft} ימים</strong>. בנק ישראל מחליט על הריבית בממוצע 8 פעמים בשנה.
+            {nextDecision ? (
+              <p className="text-amber-800 text-sm">
+                לפי הלוח שפרסם בנק ישראל, החלטת הריבית הבאה תפורסם ב-
+                <time dateTime={nextDecision}>{formatHebrewDate(nextDecision)}</time> בשעה 16:00
+                <DaysLeft date={nextDecision} mode="upcoming" prefix=" — " />. הבנק מפרסם שמונה החלטות ריבית בשנה ומציין שייתכנו שינויים במועדים.
+              </p>
+            ) : (
+              <p className="text-amber-800 text-sm">
+                בנק ישראל מפרסם שמונה החלטות ריבית בשנה. את המועד הבא בדקו בלוח המועדים הרשמי של הבנק.
+              </p>
+            )}
+            {laterDecisions.length > 0 && (
+              <p className="text-amber-800 text-sm mt-2">
+                המועדים שאחריו בלוח:{' '}
+                {laterDecisions.slice(0, 7).map((date) => formatHebrewDate(date)).join(' · ')}.
+              </p>
+            )}
+            <p className="text-sm mt-2">
+              <a href={scheduledDecisionsUrl} target="_blank" rel="noopener noreferrer" className="text-amber-900 underline">
+                לוח מועדי החלטות הריבית באתר בנק ישראל
+              </a>
             </p>
           </div>
         </div>
@@ -186,7 +212,7 @@ export default function PrimeRatePage() {
               },
               {
                 q: 'מתי בנק ישראל מחליט על הריבית?',
-                a: 'הוועדה המוניטרית מתכנסת בממוצע 8 פעמים בשנה. ההחלטה הבאה ב-' + formatHebrewDate(nextScheduledDecision) + '.',
+                a: 'בנק ישראל מפרסם שמונה החלטות ריבית בשנה, במועדים שנקבעים מראש.' + (nextDecision ? ' ההחלטה הבאה תפורסם ב-' + formatHebrewDate(nextDecision) + '.' : ' את המועד הבא בדקו בלוח המועדים באתר הבנק.'),
               },
               {
                 q: 'איך הריבית משפיעה על המשכנתא שלי?',

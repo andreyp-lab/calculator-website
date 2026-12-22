@@ -4,7 +4,7 @@ import { Metadata } from 'next';
 import { ArrowLeft } from 'lucide-react';
 import { Breadcrumbs } from '@/components/calculator/Breadcrumbs';
 import { FAQ } from '@/components/calculator/FAQ';
-import { MACRO_DATA } from '@/lib/data/macroeconomic-data';
+import { MACRO_DATA, formatHebrewMonthYear } from '@/lib/data/macroeconomic-data';
 
 export const metadata: Metadata = withPageSocialMetadata({
   alternates: { canonical: '/savings' },
@@ -221,7 +221,7 @@ export default function SavingsPage() {
               קרוב לאפס, זה הסימן להתחיל.
             </p>
             <p>
-              חשוב גם לזכור את ההקשר: שיעור האינפלציה השנתי שנבדק ב-28.9.2026 עמד על 1.5%, כלומר
+              חשוב גם לזכור את ההקשר: שיעור האינפלציה השנתי לפי מדד {formatHebrewMonthYear(MACRO_DATA.inflation.indexMonth)} עמד על {MACRO_DATA.inflation.annualRate}%, כלומר
               כסף ששוכב בעו&quot;ש בלי ריבית מאבד כוח קנייה בשקט. תקציב טוב לא רק עוצר
               דליפות — הוא מפנה כסף למקומות שבהם הוא עובד בשבילכם.
             </p>

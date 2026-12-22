@@ -15,6 +15,8 @@ const CONTENT_UPDATED = new Date('2026-09-29');
 const FRESH_2026_06_12 = new Date('2026-06-12');
 const CONTENT_WAVE_2026_10_24 = new Date('2026-10-24');
 const CONTENT_WAVE_2026_10_30 = new Date('2026-10-30');
+// עדכון נתונים ומועדים: מחיר הדלק לדצמבר, לוח החלטות הריבית ל-2027, מדד נובמבר, מועדי מענק עבודה והחזר מס, הוראת השעה במס רכישה
+const DATA_REFRESH_2026_12_22 = new Date('2026-12-22');
 
 const WORK_GRANT_GUIDES = [
   'amount',
@@ -109,7 +111,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     make('/real-estate', 'weekly', 0.90),
     make('/investments', 'weekly', 0.90),
     make('/savings', 'weekly', 0.90),
-    make('/vehicles', 'weekly', 0.90, new Date('2026-10-02')), // מחיר בנזין 95 עודכן לפרסום אוקטובר
+    make('/vehicles', 'weekly', 0.90, DATA_REFRESH_2026_12_22), // מחיר בנזין 95 עודכן לפרסום דצמבר
     make('/insurance', 'weekly', 0.85),
 
     // ===== מחשבונים: שכירים / מסים =====
@@ -117,7 +119,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     make('/salary', 'weekly', 0.9, new Date('2026-10-02')),
     // דפי "שכר X ברוטו כמה נטו" — פרוגרמטיים, נגזרים מאותה רשימת סכומים כמו הדפים עצמם
     ...SALARY_PAGE_AMOUNTS.map((a) => make(`/salary/${a}`, 'monthly', 0.8, new Date('2026-08-15'))),
-    make('/personal-tax/tax-refund', 'weekly', 0.95, new Date('2026-10-02')),
+    make('/personal-tax/tax-refund', 'weekly', 0.95, DATA_REFRESH_2026_12_22),
     make('/personal-tax/tax-return-full', 'weekly', 0.9, new Date('2026-10-03')),
     make('/personal-tax/income-tax', 'monthly', 0.90),
     make('/personal-tax/tax-credits', 'monthly', 0.90),
@@ -150,13 +152,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     make('/employee-rights/notice-period', 'monthly', 0.85, CONTENT_WAVE_2026_10_24),
     make('/employee-rights/resignation-as-dismissal', 'monthly', 0.85, CONTENT_WAVE_2026_10_24),
     make('/employee-rights/delayed-wages', 'monthly', 0.85, CONTENT_WAVE_2026_10_24),
-    make('/employee-rights/work-grant', 'monthly', 0.90, new Date('2026-10-02')),
+    make('/employee-rights/work-grant', 'monthly', 0.90, DATA_REFRESH_2026_12_22),
     // כוונת "בדיקת זכאות" (~261 חשיפות/חודש) — URL ייעודי, לא טאב בתוך דף המענק.
-    make('/employee-rights/work-grant/eligibility', 'monthly', 0.90, new Date('2026-07-30')),
+    make('/employee-rights/work-grant/eligibility', 'monthly', 0.90, DATA_REFRESH_2026_12_22),
     // כוונת "מענק עבודה שנים קודמות / רטרואקטיבית" — כולל תיקון מיתוס 6 השנים (החוק: שנתיים בלבד).
-    make('/employee-rights/work-grant/retroactive', 'monthly', 0.85, new Date('2026-07-30')),
+    make('/employee-rights/work-grant/retroactive', 'monthly', 0.85, DATA_REFRESH_2026_12_22),
     ...WORK_GRANT_GUIDES.map((slug) =>
-      make(`/employee-rights/work-grant/${slug}`, 'monthly', 0.82, CONTENT_WAVE_2026_10_24),
+      make(`/employee-rights/work-grant/${slug}`, 'monthly', 0.82, slug === 'application' || slug === 'status' ? DATA_REFRESH_2026_12_22 : CONTENT_WAVE_2026_10_24),
     ),
 
     // ===== מחשבונים: עצמאיים =====
@@ -189,7 +191,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     make('/real-estate/mortgage-eligibility', 'monthly', 0.9, new Date('2026-12-01')),
     make('/real-estate/housing-assistance', 'monthly', 0.9, new Date('2026-12-01')),
     make('/real-estate/mortgage-optimizer', 'weekly', 0.98), // הדגל
-    make('/real-estate/purchase-tax', 'monthly', 0.90),
+    make('/real-estate/purchase-tax', 'monthly', 0.90, DATA_REFRESH_2026_12_22),
     make('/real-estate/arnona', 'monthly', 0.90, new Date('2026-11-20')),
     ...ARNONA_CITY_PAGES.map((c) => make(`/real-estate/arnona/${c.slug}`, 'monthly', 0.80, new Date('2026-11-20'))),
     make('/real-estate/arnona-business', 'monthly', 0.85, new Date('2026-11-20')),
@@ -223,7 +225,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     make('/savings/personal-loan', 'monthly', 0.90),
     make('/savings/overdraft', 'monthly', 0.85, new Date('2026-11-20')),
     make('/investments/currency-converter', 'daily', 0.80, new Date('2026-11-20')),
-    make('/savings/cpi-linkage', 'monthly', 0.85, new Date('2026-11-20')),
+    make('/savings/cpi-linkage', 'monthly', 0.85, DATA_REFRESH_2026_12_22),
     make('/savings/utility-bills', 'monthly', 0.85, new Date('2026-11-20')),
     make('/investments/securities-tax', 'monthly', 0.85, new Date('2026-11-20')),
     make('/real-estate/arnona-discount', 'monthly', 0.85, new Date('2026-11-20')),
@@ -239,7 +241,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // ===== מחשבונים: רכב =====
     make('/vehicles/leasing-vs-buying', 'monthly', 0.95),
-    make('/vehicles/fuel-cost', 'monthly', 0.90, new Date('2026-10-02')),
+    make('/vehicles/fuel-cost', 'monthly', 0.90, DATA_REFRESH_2026_12_22),
     make('/vehicles/company-car-benefit', 'monthly', 0.90),
     make('/vehicles/self-employed-car-expenses', 'monthly', 0.82, CONTENT_WAVE_2026_10_24),
     make('/vehicles/business-lease-tax', 'monthly', 0.82, CONTENT_WAVE_2026_10_24),
@@ -277,9 +279,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     make('/tools/vat-extract', 'monthly', 0.85),
 
     // ===== עדכוני שוק (ISR) =====
-    make('/news', 'weekly', 0.85),
-    make('/news/prime-rate', 'weekly', 0.85),
-    make('/news/cpi', 'weekly', 0.80),
+    make('/news', 'weekly', 0.85, DATA_REFRESH_2026_12_22),
+    make('/news/prime-rate', 'weekly', 0.85, DATA_REFRESH_2026_12_22),
+    make('/news/cpi', 'weekly', 0.80, DATA_REFRESH_2026_12_22),
     make('/news/average-wage', 'monthly', 0.75),
     make('/news/iron-swords', 'weekly', 0.80),
 

@@ -4,8 +4,18 @@ import { CalculatorLayout } from '@/components/calculator/CalculatorLayout';
 import { FAQ } from '@/components/calculator/FAQ';
 import { TaxRefundCalculator } from '@/components/calculators/TaxRefundCalculator';
 import { TaxRefundQuickCheck } from '@/components/calculators/TaxRefundQuickCheck';
+import { ClaimDeadlineNotice } from '@/components/verification/ClaimDeadlineNotice';
 import { calculateTaxRefund, TAX_REFUND_YEAR_RULES } from '@/lib/calculators/tax-refund';
 import { formatCurrency } from '@/lib/utils/formatters';
+import { daysUntil } from '@/lib/data/macroeconomic-data';
+
+// תיבת המועדים נגזרת מהתאריך בזמן הרינדור; ISR של 6 שעות מסיר מועד שעבר בלי פריסה מחדש.
+export const revalidate = 21600;
+
+const REFUND_DEADLINES = Object.entries(TAX_REFUND_YEAR_RULES).map(([year, rule]) => ({
+  label: `שנת המס ${year}`,
+  deadline: rule.claimDeadline,
+}));
 
 const pageDescription = 'מחשבון החזר מס לשכירים לשנים 2020–2025: הזנת שדות טופס 106 ללא העלאת מסמכים, חישוב נקודות זיכוי, פנסיה ותרומות ופירוט התוצאה. אומדן בלבד, לא ייעוץ אישי.';
 const exampleInput = {
@@ -53,7 +63,7 @@ const faqItems = [
   {
     question: 'כמה שנים אחורה אפשר לבקש החזר מס?',
     answer:
-      'ככלל, בקשה להחזר מס מוגשת עד שש שנים לאחר תום שנת המס. נכון ל-2026 ניתן עדיין לבדוק את השנים 2020–2025; לדוגמה, בקשה בגין 2020 יש להגיש עד 31 בדצמבר 2026 ובקשה בגין 2021 עד 31 בדצמבר 2027. יש לבדוק את המועד העדכני בשירות רשות המסים.',
+      'ככלל, בקשה להחזר מס מוגשת עד שש שנים לאחר תום שנת המס: בקשה בגין 2020 עד 31 בדצמבר 2026, בגין 2021 עד 31 בדצמבר 2027, וכן הלאה. המועד לכל שנה מופיע בטבלה בעמוד; יש לבדוק את המועד העדכני בשירות רשות המסים.',
   },
   {
     question: 'האם צריך לצרף או להעלות טופס 106?',
@@ -83,6 +93,10 @@ const faqItems = [
 ];
 
 export default function TaxRefundPage() {
+  // השנה הוותיקה ביותר שעדיין פתוחה להגשה; אחרי 31.12 היא מתקדמת בלי שינוי בקוד.
+  const oldestOpen = REFUND_DEADLINES.map((item, index) => ({ ...item, year: Object.keys(TAX_REFUND_YEAR_RULES)[index] }))
+    .find((item) => daysUntil(item.deadline) >= 0)
+    ?? { year: '2020', deadline: TAX_REFUND_YEAR_RULES['2020'].claimDeadline };
   return (
     <CalculatorLayout
       title="מחשבון החזר מס לשכירים לפי טופס 106"
@@ -93,7 +107,7 @@ export default function TaxRefundPage() {
         { label: 'סימולטור החזר מס' },
       ]}
       pageUrl="/personal-tax/tax-refund"
-      lastUpdated="2026-10-02"
+      lastUpdated="2026-12-22"
       quickAnswer={
         <p className="text-lg leading-relaxed text-ink">
           החזר מס עשוי להיווצר כאשר מס ההכנסה שנוכה במהלך השנה גבוה מחבות המס השנתית לאחר
@@ -106,10 +120,15 @@ export default function TaxRefundPage() {
       }
       calculator={
         <div className="space-y-8">
-          <TaxRefundQuickCheck
-            oldestYear="2020"
-            oldestYearDeadline={TAX_REFUND_YEAR_RULES['2020'].claimDeadline}
+          <ClaimDeadlineNotice
+            heading="מועד אחרון מתקרב להגשת בקשה להחזר מס"
+            items={REFUND_DEADLINES}
+            withinDays={60}
+            urgentDays={60}
+            sourceUrl="https://www.gov.il/he/service/itc135"
+            sourceLabel="שירות הבקשה להחזר מס של רשות המסים"
           />
+          <TaxRefundQuickCheck oldestYear={oldestOpen.year} oldestYearDeadline={oldestOpen.deadline} />
           <div id="refund-calculator" className="scroll-mt-24">
             <TaxRefundCalculator />
           </div>
@@ -201,10 +220,10 @@ export default function TaxRefundPage() {
           <h2>אילו שנות מס אפשר לבדוק?</h2>
           <div className="overflow-x-auto">
             <table>
-              <caption>שנות המס הנתמכות ומועד הגשה לפי כלל שש השנים, נכון לאוקטובר 2026</caption>
+              <caption>שנות המס הנתמכות ומועד ההגשה האחרון לפי כלל שש השנים</caption>
               <thead><tr><th scope="col">שנת מס</th><th scope="col">מועד הגשה אחרון לפי הכלל הרגיל</th></tr></thead>
               <tbody>{Object.entries(TAX_REFUND_YEAR_RULES).map(([year, rule]) => (
-                <tr key={year}><th scope="row">{year}</th><td><time dateTime={rule.claimDeadline}>{rule.claimDeadline.split('-').reverse().join('.')}</time></td></tr>
+                <tr key={year}><th scope="row">{year}</th><td><time dateTime={rule.claimDeadline}>{rule.claimDeadline.split('-').reverse().join('.')}</time>{daysUntil(rule.claimDeadline) < 0 && ' (המועד חלף)'}</td></tr>
               ))}</tbody>
             </table>
           </div>

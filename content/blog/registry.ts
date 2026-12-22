@@ -523,7 +523,7 @@ export const blogPosts: BlogPost[] = [
     category: 'נדל"ן ומשכנתאות',
     readTime: '13 דקות',
     date: '2026-05-16',
-    updatedDate: '2026-09-28',
+    updatedDate: '2026-12-22',
     featured: true,
     relatedCalculator: {
       href: '/real-estate/purchase-tax',

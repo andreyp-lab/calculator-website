@@ -3,7 +3,14 @@
  *
  * ערכים ידניים. ISR טוען מחדש את הקובץ לאחר פריסה אך אינו מושך נתונים מהמקורות.
  *
- * תאריך אימות אחרון לערכים שאומתו: 2026-10-02
+ * תאריך אימות אחרון לערכים שאומתו: 2026-12-22
+ *
+ * שגרת עדכון:
+ * - מחיר הדלק: בסוף כל חודש משרד האנרגיה מפרסם את המחיר לחודש הבא. מעדכנים gasoline95,
+ *   previousGasoline95, effectiveFrom, lastUpdated ו-sourceUrl. הטקסטים בדפים נגזרים מ-effectiveFrom.
+ * - ריבית: אחרי כל מועד ב-scheduledDecisions מעדכנים value/boiBaseRate/lastUpdated ומוסיפים שורה
+ *   ל-historicalRates. המועד הבא מחושב לבד מהרשימה, ולכן לא מוצג מועד שעבר.
+ * - מדד: ב-15 בכל חודש, יחד עם lib/data/cpi-series.ts.
  *
  * מקורות:
  * - בנק ישראל: https://www.boi.org.il/he/economic-roles/markets/interest-rates/
@@ -17,10 +24,20 @@ export const MACRO_DATA = {
     value: 4.75,             // % פריים: ריבית בנק ישראל 3.25% + 1.5%
     boiBaseRate: 3.25,
     bankSpread: 1.5,         // % מרווח בנקאי סטנדרטי (פריים = בסיס + 1.5%)
-    lastUpdated: '2026-09-28',
+    lastUpdated: '2026-12-22', // סדרת ריבית בנק ישראל היומית: 3.25% מ-3.9.2026 ועד 22.12.2026, ללא שינוי
     source: 'בנק ישראל',
     sourceUrl: 'https://www.boi.org.il/',
-    nextScheduledDecision: '2026-10-21',
+    /**
+     * מועדי פרסום החלטות הריבית (16:00) לפי הלוח הרשמי של בנק ישראל ל-2027 עד אפריל 2028:
+     * https://boi.org.il/bank-of-israel/2027-2028-interest-rate-dates/ (נקרא ב-22.12.2026).
+     * הבנק מציין שייתכנו שינויים במועדים.
+     */
+    scheduledDecisions: [
+      '2027-01-04', '2027-02-22', '2027-04-05', '2027-05-24',
+      '2027-07-05', '2027-08-18', '2027-09-27', '2027-11-22',
+      '2028-01-03', '2028-02-21', '2028-04-03',
+    ],
+    scheduledDecisionsUrl: 'https://boi.org.il/bank-of-israel/2027-2028-interest-rate-dates/',
     historicalRates: [
       // ערכי סוף חודש מאז אוגוסט 2025, עבור גרף היסטורי
       { month: '2025-08', boiRate: 4.5, primeRate: 6.0 },
@@ -37,14 +54,17 @@ export const MACRO_DATA = {
       { month: '2026-07', boiRate: 3.5, primeRate: 5.0 },  // הורדה שנייה 6.7.2026
       { month: '2026-08', boiRate: 3.5, primeRate: 5.0 },
       { month: '2026-09', boiRate: 3.25, primeRate: 4.75 },
+      { month: '2026-10', boiRate: 3.25, primeRate: 4.75 },
+      { month: '2026-11', boiRate: 3.25, primeRate: 4.75 },
     ],
   },
 
   inflation: {
-    annualRate: 1.5,         // % שינוי שנתי — בנק ישראל, 28.9.2026
-    lastUpdated: '2026-09-28',
-    source: 'בנק ישראל (השינוי השנתי לפי נתוני הלמ"ס)',
-    sourceUrl: 'https://www.boi.org.il/',
+    annualRate: 1.4,         // % שינוי שנתי — מדד נובמבר 2026 (105.0, ‎-0.2% חודשי), ה-API של הלמ"ס, נקרא 22.12.2026
+    lastUpdated: '2026-12-22',
+    indexMonth: '2026-11',
+    source: 'הלשכה המרכזית לסטטיסטיקה',
+    sourceUrl: 'https://www.cbs.gov.il/he/subjects/Pages/מדד-המחירים-לצרכן.aspx',
   },
 
   averageWage: {
@@ -56,30 +76,85 @@ export const MACRO_DATA = {
   },
 
   fuelPrices: {
-    gasoline95: 8.27,        // ₪/ליטר - מחיר מרבי 95 בשירות עצמי מ-1.10.2026
+    gasoline95: 7.61,        // ₪/ליטר - מחיר מרבי 95 בשירות עצמי כולל מע"מ, מ-1.12.2026 (הודעת משרד האנרגיה מ-29.11.2026)
+    previousGasoline95: 7.85, // ₪/ליטר - המחיר בעדכון הקודם, לפי אותה הודעה
+    effectiveFrom: '2026-12-01',
     gasoline98: 7.85,        // ₪/ליטר - הנחת דוגמה בלבד, לא מחיר בפיקוח
     diesel: 6.95,            // ₪/ליטר - הנחת דוגמה בלבד, לא מחיר בפיקוח
     electric: 0.55,          // ₪/kWh - הנחת דוגמה בלבד
-    lastUpdated: '2026-10-01',
+    lastUpdated: '2026-12-22',
     source: 'משרד האנרגיה והתשתיות',
-    sourceUrl: 'https://www.gov.il/BlobFolder/news/fuel-october-2026/he/fuel-october-2026.pdf',
+    sourceUrl: 'https://www.gov.il/BlobFolder/news/fuel-december-2026/he/fuel-december-2026.pdf',
   },
 } as const;
 
-/** Helper: פורמט תאריך עברי */
+const HEBREW_MONTHS = [
+  '', 'ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני',
+  'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר',
+];
+
+/** Helper: פורמט תאריך עברי, למשל "1 בדצמבר 2026" */
 export function formatHebrewDate(isoDate: string): string {
   const [year, month, day] = isoDate.split('-');
-  const months = [
-    '', 'ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני',
-    'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר',
-  ];
-  return `${parseInt(day)} ${months[parseInt(month)]} ${year}`;
+  return `${parseInt(day)} ב${HEBREW_MONTHS[parseInt(month)]} ${year}`;
 }
 
-/** Helper: ימים עד ההחלטה הבאה */
-export function daysUntilNextDecision(): number {
-  const next = new Date(MACRO_DATA.primeRate.nextScheduledDecision);
-  const today = new Date();
-  const diff = next.getTime() - today.getTime();
-  return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));
+/** Helper: חודש ושנה בעברית, למשל "דצמבר 2026" */
+export function formatHebrewMonthYear(isoDate: string): string {
+  const [year, month] = isoDate.split('-');
+  return `${HEBREW_MONTHS[parseInt(month)]} ${year}`;
+}
+
+/** Helper: תאריך מספרי קצר, למשל "1.12.2026" */
+export function formatShortDate(isoDate: string): string {
+  const [year, month, day] = isoDate.split('-');
+  return `${parseInt(day)}.${parseInt(month)}.${year}`;
+}
+
+/** התאריך היום לפי שעון ישראל, בפורמט YYYY-MM-DD (להשוואה מול תאריכי ISO). */
+export function todayInIsrael(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Jerusalem',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(now);
+}
+
+/** מספר הימים מהיום (שעון ישראל) ועד תאריך ISO; שלילי אם התאריך עבר. */
+export function daysUntil(isoDate: string, now: Date = new Date()): number {
+  const toUtc = (iso: string) => {
+    const [y, m, d] = iso.split('-').map(Number);
+    return Date.UTC(y, m - 1, d);
+  };
+  return Math.round((toUtc(isoDate) - toUtc(todayInIsrael(now))) / 86_400_000);
+}
+
+/** תווית לימים שנותרו עד מועד אחרון (ל-0 ומעלה). */
+export function remainingDaysLabel(days: number): string {
+  if (days === 0) return 'היום המועד האחרון';
+  if (days === 1) return 'נותר יום אחד';
+  if (days === 2) return 'נותרו יומיים';
+  return `נותרו ${days} ימים`;
+}
+
+/** תווית לאירוע עתידי; מחרוזת ריקה אם התאריך כבר עבר. */
+export function upcomingDayLabel(days: number): string {
+  if (days < 0) return '';
+  if (days === 0) return 'היום';
+  if (days === 1) return 'מחר';
+  if (days === 2) return 'בעוד יומיים';
+  return `בעוד ${days} ימים`;
+}
+
+/** מועד פרסום החלטת הריבית הבא מתוך הלוח הרשמי, או null אם כל המועדים ברשימה עברו. */
+export function getNextScheduledDecision(now: Date = new Date()): string | null {
+  const today = todayInIsrael(now);
+  return MACRO_DATA.primeRate.scheduledDecisions.find((date) => date >= today) ?? null;
+}
+
+/** ימים עד מועד הפרסום הבא, או null אם אין ברשימה מועד עתידי. */
+export function daysUntilNextDecision(now: Date = new Date()): number | null {
+  const next = getNextScheduledDecision(now);
+  return next ? daysUntil(next, now) : null;
 }

@@ -9,8 +9,11 @@ import {
   type FuelType,
 } from '@/lib/calculators/vehicles';
 import { formatCurrency } from '@/lib/utils/formatters';
+import { MACRO_DATA, formatShortDate } from '@/lib/data/macroeconomic-data';
 import { ResultCard } from '@/components/calculator/ResultCard';
 import { Breakdown } from '@/components/calculator/Breakdown';
+
+const GASOLINE_95_FROM = formatShortDate(MACRO_DATA.fuelPrices.effectiveFrom);
 
 const initialInput: FuelCostInput = {
   monthlyKm: 1500,
@@ -66,7 +69,7 @@ export function FuelCostCalculator() {
             >
               {(Object.keys(FUEL_LABELS) as FuelType[]).map((type) => (
                 <option key={type} value={type}>
-                  {FUEL_LABELS[type]} ({FUEL_PRICES_2026[type]} ₪/{type === 'electric' ? 'קוט"ש' : 'ל'}{type === 'gasoline_95' ? ', מחיר מרבי מאוקטובר 2026' : ', הנחת דוגמה'})
+                  {FUEL_LABELS[type]} ({FUEL_PRICES_2026[type]} ₪/{type === 'electric' ? 'קוט"ש' : 'ל'}{type === 'gasoline_95' ? `, מחיר מרבי מ־${GASOLINE_95_FROM}` : ', הנחת דוגמה'})
                 </option>
               ))}
             </select>
@@ -117,9 +120,9 @@ export function FuelCostCalculator() {
           </div>
 
           <div className="bg-cream-2 border border-ink/15 rounded-none p-3">
-            <p className="text-xs text-ink/70 mb-2 font-medium">מחיר בנזין 95 המרבי מאוקטובר 2026, ושאר ערכי דוגמה הניתנים לשינוי:</p>
+            <p className="text-xs text-ink/70 mb-2 font-medium">מחיר בנזין 95 המרבי מ־{GASOLINE_95_FROM}, ושאר ערכי דוגמה הניתנים לשינוי:</p>
             <div className="grid grid-cols-2 gap-1 text-xs">
-              <div>בנזין 95: {FUEL_PRICES_2026.gasoline_95} ₪/ל׳ (מ־1.10.2026)</div>
+              <div>בנזין 95: {FUEL_PRICES_2026.gasoline_95} ₪/ל׳ (מ־{GASOLINE_95_FROM})</div>
               <div>בנזין 98: {FUEL_PRICES_2026.gasoline_98} ₪/ל׳ (דוגמה)</div>
               <div>סולר: {FUEL_PRICES_2026.diesel} ₪/ל׳ (דוגמה)</div>
               <div>חשמל: {FUEL_PRICES_2026.electric} ₪/קוט״ש (דוגמה)</div>
