@@ -40,7 +40,7 @@ const calculators = [
   },
   {
     title: 'סימולטור החזר מס לשכירים',
-    description: 'אומדן שנתי לפי טופסי 106, מס שנוכה ונקודות זיכוי בשנים 2020–2025',
+    description: 'אומדן שנתי לפי טופסי 106, מס שנוכה ונקודות זיכוי בשנים 2020–2026',
     href: '/personal-tax/tax-refund',
     available: true,
   },

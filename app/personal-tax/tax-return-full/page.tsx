@@ -8,7 +8,7 @@ import { FULL_RETURN_YEAR_RULES } from '@/lib/calculators/tax-full-return';
 import { buildCreditPointsLedger } from '@/lib/calculators/tax-credit-points';
 import { formatCurrency } from '@/lib/utils/formatters';
 
-const pageDescription = 'תחשיב מס שנתי מורחב לשכירים לשנים 2020–2025 למקורות ולזכאויות הנתמכים: שכר, שכירות, ריבית, דיבידנד ורווחי הון, קיזוז הפסדים, מס יסף ומס זר. אומדן בלבד.';
+const pageDescription = 'תחשיב מס שנתי מורחב לשכירים לשנים 2020–2026 למקורות ולזכאויות הנתמכים: שכר, שכירות, ריבית, דיבידנד ורווחי הון, קיזוז הפסדים, מס יסף ומס זר. אומדן בלבד.';
 
 const exampleLedger = buildCreditPointsLedger({
   taxYear: '2025',
@@ -22,11 +22,11 @@ const example = calculateTaxRefund({
 });
 
 export const metadata: Metadata = {
-  title: { absolute: 'תחשיב מס שנתי מורחב לשכירים 2020–2025 | חשבונאי' },
+  title: { absolute: 'תחשיב מס שנתי מורחב לשכירים 2020–2026 | חשבונאי' },
   description: pageDescription,
   alternates: { canonical: '/personal-tax/tax-return-full' },
   openGraph: {
-    title: 'תחשיב מס שנתי מורחב לשכירים 2020–2025',
+    title: 'תחשיב מס שנתי מורחב לשכירים 2020–2026',
     description: pageDescription,
     url: '/personal-tax/tax-return-full',
     type: 'website',
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'תחשיב מס שנתי מורחב לשכירים 2020–2025',
+    title: 'תחשיב מס שנתי מורחב לשכירים 2020–2026',
     description: pageDescription,
     images: ['/opengraph-image'],
   },
@@ -89,14 +89,14 @@ export default function TaxReturnFullPage() {
   return (
     <CalculatorLayout longRead
       title="תחשיב מס שנתי מורחב לשכירים"
-      description="תחשיב שורה-שורה לשנים 2020–2025 למקורות ולזכאויות הנתמכים: שכר, שכירות, ריבית, דיבידנד ורווחי הון, קיזוז הפסדים, מס יסף ומס זר."
+      description="תחשיב שורה-שורה לשנים 2020–2026 למקורות ולזכאויות הנתמכים: שכר, שכירות, ריבית, דיבידנד ורווחי הון, קיזוז הפסדים, מס יסף ומס זר."
       breadcrumbs={[
         { label: 'דף הבית', href: '/' },
         { label: 'מיסוי אישי', href: '/personal-tax' },
         { label: 'תחשיב מס שנתי מורחב' },
       ]}
       pageUrl="/personal-tax/tax-return-full"
-      lastUpdated="2026-10-03"
+      lastUpdated="2026-12-31"
       quickAnswer={
         <p className="text-lg leading-relaxed text-ink">
           התחשיב המורחב מחשב את המס השנתי של יחיד שכיר מהמקורות הנתמכים ומשווה אותו למס ששולם: שכר,

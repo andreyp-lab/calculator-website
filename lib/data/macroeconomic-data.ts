@@ -76,15 +76,15 @@ export const MACRO_DATA = {
   },
 
   fuelPrices: {
-    gasoline95: 7.61,        // ₪/ליטר - מחיר מרבי 95 בשירות עצמי כולל מע"מ, מ-1.12.2026 (הודעת משרד האנרגיה מ-29.11.2026)
-    previousGasoline95: 7.85, // ₪/ליטר - המחיר בעדכון הקודם, לפי אותה הודעה
-    effectiveFrom: '2026-12-01',
+    gasoline95: 7.77,        // ₪/ליטר - מחיר מרבי 95 בשירות עצמי כולל מע"מ, מ-1.1.2027 (הודעת משרד האנרגיה מ-30.12.2026)
+    previousGasoline95: 7.61, // ₪/ליטר - המחיר בעדכון הקודם, לפי אותה הודעה
+    effectiveFrom: '2027-01-01',
     gasoline98: 7.85,        // ₪/ליטר - הנחת דוגמה בלבד, לא מחיר בפיקוח
     diesel: 6.95,            // ₪/ליטר - הנחת דוגמה בלבד, לא מחיר בפיקוח
     electric: 0.55,          // ₪/kWh - הנחת דוגמה בלבד
-    lastUpdated: '2026-12-22',
+    lastUpdated: '2026-12-31',
     source: 'משרד האנרגיה והתשתיות',
-    sourceUrl: 'https://www.gov.il/BlobFolder/news/fuel-december-2026/he/fuel-december-2026.pdf',
+    sourceUrl: 'https://www.gov.il/BlobFolder/news/fuel-january-2027/he/fuel-january-2027.pdf',
   },
 } as const;
 

@@ -95,6 +95,10 @@ describe('מס יסף', () => {
     const r = calculateFullReturn(base({ taxYear: '2025', wageSources: [], capital: { gainsRegular: 800_000 } }));
     expect(line(r, 'מס נוסף 2% על הכנסה ממקור הוני (סעיף 121ב(א1))')).toBeCloseTo(78_440 * 0.02, 2);
   });
+  it('2026: אותם ספים כמו ב-2025, כולל 2% על הכנסה ממקור הוני', () => {
+    const r = calculateFullReturn(base({ taxYear: '2026', wageSources: [], capital: { gainsRegular: 800_000 } }));
+    expect(line(r, 'מס נוסף 2% על הכנסה ממקור הוני (סעיף 121ב(א1))')).toBeCloseTo(78_440 * 0.02, 2);
+  });
   it('2024: אין מס הוני נוסף', () => {
     const r = calculateFullReturn(base({ wageSources: [], capital: { gainsRegular: 800_000 } }));
     expect(line(r, 'מס נוסף 2% על הכנסה ממקור הוני (סעיף 121ב(א1))')).toBeUndefined();

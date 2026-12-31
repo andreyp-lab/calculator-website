@@ -13,6 +13,7 @@ describe('TAX_REFUND_YEAR_RULES', () => {
     ['2023', 81_480, 542_160, 235, 698_280, '2029-12-31'],
     ['2024', 84_120, 560_280, 242, 721_560, '2030-12-31'],
     ['2025', 84_120, 560_280, 242, 721_560, '2031-12-31'],
+    ['2026', 84_120, 560_280, 242, 721_560, '2032-12-31'],
   ] as const)(
     'כולל את קבועי רשות המסים לשנת %s',
     (year, firstCeiling, fifthCeiling, creditPoint, surtaxThreshold, deadline) => {
@@ -27,6 +28,19 @@ describe('TAX_REFUND_YEAR_RULES', () => {
       expect(rule.sourceUrl).toContain('gov.il');
     },
   );
+
+  it('מרחיב ב-2026 את מדרגות 20% ו-31% לפי לוח הניכויים השנתי', () => {
+    expect(TAX_REFUND_YEAR_RULES['2026'].brackets[2]).toEqual({ upTo: 228_000, rate: 0.2 });
+    expect(TAX_REFUND_YEAR_RULES['2026'].brackets[3]).toEqual({ upTo: 301_200, rate: 0.31 });
+    expect(TAX_REFUND_YEAR_RULES['2025'].brackets[2]).toEqual({ upTo: 193_800, rate: 0.2 });
+    expect(TAX_REFUND_YEAR_RULES['2025'].brackets[3]).toEqual({ upTo: 269_280, rate: 0.31 });
+
+    const income = [{ taxableIncome: 250_000, taxWithheld: 0 }];
+    // 2026: 8,412 + 5,124 + 107,280 × 20% + 22,000 × 31% = 41,812
+    expect(calculateTaxRefund({ taxYear: '2026', incomeSources: income, creditPoints: 0 }).bracketTax).toBeCloseTo(41_812, 6);
+    // 2025: 8,412 + 5,124 + 73,080 × 20% + 56,200 × 31% = 45,574
+    expect(calculateTaxRefund({ taxYear: '2025', incomeSources: income, creditPoints: 0 }).bracketTax).toBeCloseTo(45_574, 6);
+  });
 });
 
 describe('calculateTaxRefund', () => {
@@ -93,7 +107,7 @@ describe('calculateTaxRefund', () => {
 
   it.each([
     ['2020', 2_587.2], ['2021', 2_557.8], ['2022', 2_616.6],
-    ['2023', 2_763.6], ['2024', 2_851.8], ['2025', 2_851.8],
+    ['2023', 2_763.6], ['2024', 2_851.8], ['2025', 2_851.8], ['2026', 2_851.8],
   ] as const)('מחיל תקרת זיכוי הפקדות בשנת %s', (taxYear, expected) => {
     const result = calculateTaxRefund({ taxYear, creditPoints: 0,
       incomeSources: [{ taxableIncome: 300_000, taxWithheld: 0, insuredIncome: 300_000, employeePensionContributions: 21_000 }],
@@ -110,7 +124,7 @@ describe('calculateTaxRefund', () => {
   });
 
   it.each([
-    ['2020', 190], ['2021', 190], ['2022', 190], ['2023', 200], ['2024', 207], ['2025', 207],
+    ['2020', 190], ['2021', 190], ['2022', 190], ['2023', 200], ['2024', 207], ['2025', 207], ['2026', 207],
   ] as const)('מחיל את סף התרומות לשנת %s באופן קפדני', (taxYear, threshold) => {
     const base = { taxYear, creditPoints: 0, incomeSources: [{ taxableIncome: 180_000, taxWithheld: 20_000 }] };
     expect(calculateTaxRefund({ ...base, donations: threshold }).donationTaxCredit).toBe(0);

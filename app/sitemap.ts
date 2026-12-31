@@ -17,6 +17,8 @@ const CONTENT_WAVE_2026_10_24 = new Date('2026-10-24');
 const CONTENT_WAVE_2026_10_30 = new Date('2026-10-30');
 // עדכון נתונים ומועדים: מחיר הדלק לדצמבר, לוח החלטות הריבית ל-2027, מדד נובמבר, מועדי מענק עבודה והחזר מס, הוראת השעה במס רכישה
 const DATA_REFRESH_2026_12_22 = new Date('2026-12-22');
+// עדכון נתונים ל-1.1.2027: מחיר הדלק לינואר, תעריפי החשמל הביתיים, ושנת המס 2026 בסימולטור החזר המס ובתחשיב המורחב
+const DATA_REFRESH_2026_12_31 = new Date('2026-12-31');
 
 const WORK_GRANT_GUIDES = [
   'amount',
@@ -111,7 +113,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     make('/real-estate', 'weekly', 0.90),
     make('/investments', 'weekly', 0.90),
     make('/savings', 'weekly', 0.90),
-    make('/vehicles', 'weekly', 0.90, DATA_REFRESH_2026_12_22), // מחיר בנזין 95 עודכן לפרסום דצמבר
+    make('/vehicles', 'weekly', 0.90, DATA_REFRESH_2026_12_31), // מחיר בנזין 95 עודכן לפרסום ינואר 2027
     make('/insurance', 'weekly', 0.85),
 
     // ===== מחשבונים: שכירים / מסים =====
@@ -119,8 +121,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     make('/salary', 'weekly', 0.9, new Date('2026-10-02')),
     // דפי "שכר X ברוטו כמה נטו" — פרוגרמטיים, נגזרים מאותה רשימת סכומים כמו הדפים עצמם
     ...SALARY_PAGE_AMOUNTS.map((a) => make(`/salary/${a}`, 'monthly', 0.8, new Date('2026-08-15'))),
-    make('/personal-tax/tax-refund', 'weekly', 0.95, DATA_REFRESH_2026_12_22),
-    make('/personal-tax/tax-return-full', 'weekly', 0.9, new Date('2026-10-03')),
+    make('/personal-tax/tax-refund', 'weekly', 0.95, DATA_REFRESH_2026_12_31),
+    make('/personal-tax/tax-return-full', 'weekly', 0.9, DATA_REFRESH_2026_12_31),
     make('/personal-tax/income-tax', 'monthly', 0.90),
     make('/personal-tax/tax-credits', 'monthly', 0.90),
     make('/personal-tax/work-value', 'monthly', 0.85),
@@ -226,7 +228,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     make('/savings/overdraft', 'monthly', 0.85, new Date('2026-11-20')),
     make('/investments/currency-converter', 'daily', 0.80, new Date('2026-11-20')),
     make('/savings/cpi-linkage', 'monthly', 0.85, DATA_REFRESH_2026_12_22),
-    make('/savings/utility-bills', 'monthly', 0.85, new Date('2026-11-20')),
+    make('/savings/utility-bills', 'monthly', 0.85, DATA_REFRESH_2026_12_31),
     make('/investments/securities-tax', 'monthly', 0.85, new Date('2026-11-20')),
     make('/real-estate/arnona-discount', 'monthly', 0.85, new Date('2026-11-20')),
     make('/savings/loan-methods', 'monthly', 0.85, new Date('2026-11-20')),
@@ -241,7 +243,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // ===== מחשבונים: רכב =====
     make('/vehicles/leasing-vs-buying', 'monthly', 0.95),
-    make('/vehicles/fuel-cost', 'monthly', 0.90, DATA_REFRESH_2026_12_22),
+    make('/vehicles/fuel-cost', 'monthly', 0.90, DATA_REFRESH_2026_12_31),
     make('/vehicles/company-car-benefit', 'monthly', 0.90),
     make('/vehicles/self-employed-car-expenses', 'monthly', 0.82, CONTENT_WAVE_2026_10_24),
     make('/vehicles/business-lease-tax', 'monthly', 0.82, CONTENT_WAVE_2026_10_24),
