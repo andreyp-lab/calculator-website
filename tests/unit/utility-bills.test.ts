@@ -2,11 +2,13 @@ import { describe, it, expect } from 'vitest';
 import { calculateElectricityBill, calculateWaterBill, waterQuotaM3 } from '@/lib/calculators/utility-bills';
 import { ELECTRICITY_HOUSEHOLD_2026, WATER_HOUSEHOLD_2026 } from '@/lib/constants/utilities-2026';
 
-describe('constants match the official books read on 2026-11-20', () => {
-  it('electricity: 53.83 agorot ex VAT = 63.52 with 18% VAT (matches the secondary source cited)', () => {
-    expect(ELECTRICITY_HOUSEHOLD_2026.agorotPerKwh).toBe(53.83);
-    expect(Math.round(ELECTRICITY_HOUSEHOLD_2026.agorotPerKwh * 1.18 * 100) / 100).toBe(63.52);
-    expect(ELECTRICITY_HOUSEHOLD_2026.fixedPerBillSinglePhase).toBe(9.97 + 15.6);
+describe('constants match the official sources (electricity read on 2026-12-31, water on 2026-11-20)', () => {
+  it('electricity from 1.1.2027: 54.78 agorot ex VAT = 64.64 with 18% VAT', () => {
+    expect(ELECTRICITY_HOUSEHOLD_2026.agorotPerKwh).toBe(54.78);
+    expect(Math.round(ELECTRICITY_HOUSEHOLD_2026.agorotPerKwh * 1.18 * 100) / 100).toBe(64.64);
+    expect(ELECTRICITY_HOUSEHOLD_2026.fixedPerBillSinglePhase).toBe(9.98 + 16.22);
+    expect(ELECTRICITY_HOUSEHOLD_2026.fixedPerBillThreePhase).toBe(11.57 + 16.15);
+    expect(ELECTRICITY_HOUSEHOLD_2026.capacityPerKvaYear).toBe(7.27);
   });
   it('water: 7.21/13.24 ex VAT = 8.51/15.62 with VAT (as printed in the book)', () => {
     expect(Math.round(WATER_HOUSEHOLD_2026.quotaPricePerM3 * 1.18 * 100) / 100).toBe(8.51);
@@ -17,37 +19,37 @@ describe('constants match the official books read on 2026-11-20', () => {
 describe('calculateElectricityBill', () => {
   it('600 kWh, two months, single phase, no capacity: energy + fixed + VAT', () => {
     const r = calculateElectricityBill({ kwh: 600, billingMonths: 2, phase: 'single' })!;
-    expect(r.energy).toBe(322.98); // 600 × 0.5383
-    expect(r.fixed).toBe(25.57);
-    expect(r.beforeVat).toBe(348.55);
-    expect(r.vat).toBe(62.74);
-    expect(r.total).toBe(411.29);
-    expect(r.effectivePerKwh).toBe(0.69);
+    expect(r.energy).toBe(328.68); // 600 × 0.5478
+    expect(r.fixed).toBe(26.2);
+    expect(r.beforeVat).toBe(354.88);
+    expect(r.vat).toBe(63.88);
+    expect(r.total).toBe(418.76);
+    expect(r.effectivePerKwh).toBe(0.7);
   });
 
   it('three phase fixed charge', () => {
     const r = calculateElectricityBill({ kwh: 0, billingMonths: 2, phase: 'three' })!;
-    expect(r.fixed).toBe(27.09);
+    expect(r.fixed).toBe(27.72);
     expect(r.effectivePerKwh).toBe(0);
   });
 
   it('monthly billing halves the fixed charge and the quota of welfare discount', () => {
     const r = calculateElectricityBill({ kwh: 300, billingMonths: 1, phase: 'single' })!;
-    expect(r.fixed).toBe(12.79); // 25.57 / 2 → 12.785
+    expect(r.fixed).toBe(13.1); // 26.20 / 2
   });
 
   it('capacity charge scales with kVA and period', () => {
     const r = calculateElectricityBill({ kwh: 0, billingMonths: 2, phase: 'single', kva: 12 })!;
-    expect(r.capacity).toBe(12.36); // 12 × 6.18 × 2 / 12
+    expect(r.capacity).toBe(14.54); // 12 × 7.27 × 2 / 12
   });
 
   it('welfare discount is 50% on up to 400 kWh per month', () => {
     const r = calculateElectricityBill({ kwh: 1000, billingMonths: 2, phase: 'single', welfareDiscount: true })!;
-    // 800 kWh מזכים: 800 × 0.5383 × 50% = 215.32
-    expect(r.welfareDiscount).toBe(215.32);
-    expect(r.energy).toBe(322.98); // 538.30 − 215.32
+    // 800 kWh מזכים: 800 × 0.5478 × 50% = 219.12
+    expect(r.welfareDiscount).toBe(219.12);
+    expect(r.energy).toBe(328.68); // 547.80 − 219.12
     const small = calculateElectricityBill({ kwh: 300, billingMonths: 2, phase: 'single', welfareDiscount: true })!;
-    expect(small.welfareDiscount).toBe(80.75); // 300 × 0.5383 × 50%
+    expect(small.welfareDiscount).toBe(82.17); // 300 × 0.5478 × 50%
   });
 
   it('rejects invalid input', () => {

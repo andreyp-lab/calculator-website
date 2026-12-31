@@ -1,5 +1,5 @@
 /**
- * תחשיב מס שנתי מורחב ליחיד תושב ישראל שהוא שכיר — שנות המס 2020–2025.
+ * תחשיב מס שנתי מורחב ליחיד תושב ישראל שהוא שכיר — שנות המס 2020–2026.
  *
  * מעבר למנוע ההחזר הבסיסי (tax-refund.ts), המנוע מחשב:
  * - שכר דירה למגורים בישראל: פטור (חוק הפטור, התש״ן–1990), 10% (סעיף 122), או מסלול רגיל.
@@ -46,6 +46,8 @@ export const FULL_RETURN_YEAR_RULES: Record<TaxRefundYear, FullReturnYearRule> =
   '2023': { rentalExemptionMonthly: 5_471, interestPreferredCeiling: 67_560, interestLowIncomeDeduction: 10_560, interestAgeDeductionSingle: 14_520, interestAgeDeductionCouple: 17_760, capitalSurtaxRate: 0 },
   '2024': { rentalExemptionMonthly: 5_654, interestPreferredCeiling: 69_840, interestLowIncomeDeduction: 10_920, interestAgeDeductionSingle: 15_000, interestAgeDeductionCouple: 18_360, capitalSurtaxRate: 0 },
   '2025': { rentalExemptionMonthly: 5_654, interestPreferredCeiling: 69_840, interestLowIncomeDeduction: 10_920, interestAgeDeductionSingle: 15_000, interestAgeDeductionCouple: 18_360, capitalSurtaxRate: 0.02 },
+  // 2026: לוח הניכויים השנתי לשנת המס 2026 (נקרא ב-31.12.2026) — הסכומים ללא שינוי מ-2025.
+  '2026': { rentalExemptionMonthly: 5_654, interestPreferredCeiling: 69_840, interestLowIncomeDeduction: 10_920, interestAgeDeductionSingle: 15_000, interestAgeDeductionCouple: 18_360, capitalSurtaxRate: 0.02 },
 };
 
 export type ResidentialRentalTrack = 'exempt' | 'ten-percent' | 'regular';

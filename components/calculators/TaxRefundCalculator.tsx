@@ -659,6 +659,12 @@ export function TaxRefundCalculator({ mode = 'simple' }: TaxRefundCalculatorProp
             <p id="refund-tax-year-help" className="mt-1 text-xs text-ink/65">
               מועד הגשה משוער לשנה זו: עד {new Intl.DateTimeFormat('he-IL').format(new Date(`${deadline}T12:00:00`))}
             </p>
+            {taxYear === '2026' && (
+              <p className="mt-1 text-xs text-ink/65">
+                בשנת 2026 נקודות זיכוי בעד שירות מילואים כלוחם (סעיף 39ב לפקודה) אינן מחושבות אוטומטית.
+                מי שזכאי להן מוסיף אותן לנקודות הזיכוי שאומתו.
+              </p>
+            )}
           </div>
 
           <div>

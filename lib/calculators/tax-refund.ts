@@ -1,12 +1,12 @@
 /**
- * אומדן הפרש מס שנתי לשכירים — שנות המס 2020–2025.
+ * אומדן הפרש מס שנתי לשכירים — שנות המס 2020–2026.
  *
  * מקור מדרגות המס ושווי נקודת הזיכוי: לוחות העזר השנתיים של רשות המסים.
  * המנוע מיועד להכנסה מיגיעה אישית בלבד ואינו מחשב מס על עסק, שוק ההון,
  * שכירות, הכנסות מחו״ל או זיכויים/ניכויים שלא הוזנו כסכום מאומת.
  */
 
-export type TaxRefundYear = '2020' | '2021' | '2022' | '2023' | '2024' | '2025';
+export type TaxRefundYear = '2020' | '2021' | '2022' | '2023' | '2024' | '2025' | '2026';
 
 export interface TaxRefundIncomeSource {
   taxableIncome: number;
@@ -145,6 +145,20 @@ export const TAX_REFUND_YEAR_RULES: Record<TaxRefundYear, TaxRefundYearRule> = {
     donationMaximum: 10_354_816,
     surtaxThreshold: 721_560,
     claimDeadline: '2031-12-31',
+    sourceUrl: BOOKLETS_URL,
+  },
+  // 2026 לפי לוח הניכויים השנתי לשנת המס 2026 של רשות המסים (נקרא ב-31.12.2026):
+  // מדרגות 20% ו-31% הורחבו ל-228,000 ₪ ול-301,200 ₪; שווי הנקודה, תקרת ההכנסה המזכה,
+  // גבולות התרומות וסף מס היסף נותרו בסכומי 2024–2025 (הסכומים אינם מתואמים בשנים 2025–2027).
+  // מועד ההגשה מחושב לפי כלל שש השנים, כמו בשאר השנים.
+  '2026': {
+    brackets: brackets([84_120, 120_720, 228_000, 301_200, 560_280, Infinity]),
+    creditPointMonthly: 242,
+    pensionIncomeCeilingAnnual: 116_400,
+    donationMinimum: 207,
+    donationMaximum: 10_354_816,
+    surtaxThreshold: 721_560,
+    claimDeadline: '2032-12-31',
     sourceUrl: BOOKLETS_URL,
   },
 };

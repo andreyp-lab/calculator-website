@@ -26,4 +26,17 @@ describe('נקודות לילדים לפי שנת המס, בהורות נשוא�
     expect(() => calculateRefundChildPoints('2025', 2006, 'mother')).toThrow();
     expect(() => calculateRefundChildPoints('2025', 2020.5, 'mother')).toThrow();
   });
+
+  it('מחיל ב-2026 את אותה טבלה כמו ב-2024–2025 (מדריך רשות המסים להורים, "2026-2024")', () => {
+    expect(calculateRefundChildPoints('2026', 2026, 'mother')).toBe(2.5);
+    expect(calculateRefundChildPoints('2026', 2024, 'father')).toBe(4.5);
+    expect(calculateRefundChildPoints('2026', 2023, 'father')).toBe(3.5);
+    expect(calculateRefundChildPoints('2026', 2021, 'mother')).toBe(2.5);
+    expect(calculateRefundChildPoints('2026', 2015, 'mother')).toBe(2);
+    expect(calculateRefundChildPoints('2026', 2015, 'father')).toBe(1);
+    expect(calculateRefundChildPoints('2026', 2008, 'mother')).toBe(0.5);
+    expect(calculateRefundChildPoints('2026', 2008, 'father')).toBe(0);
+    expect(() => calculateRefundChildPoints('2026', 2027, 'mother')).toThrow();
+    expect(() => calculateRefundChildPoints('2026', 2007, 'mother')).toThrow();
+  });
 });

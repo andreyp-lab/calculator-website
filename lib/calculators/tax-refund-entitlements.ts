@@ -4,6 +4,9 @@ import type { TaxRefundYear } from './tax-refund';
  * נקודות לילד להורה נשוי לאורך השנה, ללא דחיית נקודה משנת הלידה.
  * גיל הוא הגיל שמלא לילד בשנת המס, לא הגיל היום; אין חלוקה לפי חודש לידה.
  * מקור 2024–2025: הוראת ביצוע 7/2025, טבלת סעיף 3.5.
+ * מקור 2026: מדריך רשות המסים להורים לילדים קטנים, הטבלה "סיכום נקודות זיכוי ילדים לשנים 2026-2024"
+ * (נקרא ב-31.12.2026) — אותה טבלה כמו ב-2024–2025.
+ * https://www.gov.il/he/pages/tax-benefits-for-parents-with-small-children
  * מקור מעבר 2022–2024: הנחיית רשות המסים למעסיקים מ-3.1.2024.
  * https://www.gov.il/BlobFolder/policy/inst-07-2025/he/IncomeTax_inst-07-2025.pdf
  * https://www.gov.il/BlobFolder/dynamiccollectorresultitem/employers-info-030124/he/IncomeTax_employers-info-030124.pdf

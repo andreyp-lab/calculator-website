@@ -55,7 +55,7 @@ const TAX_AND_SALARY: Calc[] = [
   {
     title: '🌟 סימולטור החזר מס',
     description:
-      'הזינו נתונים שנתיים מטופסי 106 וקבלו אומדן החזר או יתרת מס לשנים 2020–2025.',
+      'הזינו נתונים שנתיים מטופסי 106 וקבלו אומדן החזר או יתרת מס לשנים 2020–2026.',
     href: '/personal-tax/tax-refund',
     icon: Receipt,
     highlight: true,

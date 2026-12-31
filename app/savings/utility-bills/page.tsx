@@ -7,6 +7,7 @@ import { UtilityBillsCalculator } from '@/components/calculators/UtilityBillsCal
 import { calculateElectricityBill, calculateWaterBill } from '@/lib/calculators/utility-bills';
 import { ELECTRICITY_HOUSEHOLD_2026, WATER_HOUSEHOLD_2026 } from '@/lib/constants/utilities-2026';
 import { VAT_2026 } from '@/lib/constants/tax-2026';
+import { formatShortDate } from '@/lib/data/macroeconomic-data';
 
 export const metadata: Metadata = withPageSocialMetadata({
   title: 'מחשבון חשבון חשמל ומים 2026 — תעריף לקוט״ש ולמ״ק',
@@ -25,7 +26,7 @@ const priceWithVat = (ELECTRICITY_HOUSEHOLD_2026.agorotPerKwh * (1 + VAT_2026.st
 const faqItems = [
   {
     question: 'כמה עולה קוט״ש חשמל לבית?',
-    answer: `לפי ספר התעריפים של רשות החשמל, התעריף האחיד לצרכן ביתי הוא ${ELECTRICITY_HOUSEHOLD_2026.agorotPerKwh} אגורות לקוט״ש ללא מע״מ (כ־${priceWithVat} אגורות עם מע״מ ${vatPct}), בתוקף מ־1.7.2026. בנוסף יש תשלום קבוע לשירותי צרכנות ותשלום קיבולת. התעריף מתעדכן בתחילת כל חצי שנה.`,
+    answer: `לפי לוחות התעריפים של רשות החשמל, התעריף האחיד לצרכן ביתי הוא ${ELECTRICITY_HOUSEHOLD_2026.agorotPerKwh} אגורות לקוט״ש ללא מע״מ (כ־${priceWithVat} אגורות עם מע״מ ${vatPct}), בתוקף מ־${formatShortDate(ELECTRICITY_HOUSEHOLD_2026.validFrom)}. בנוסף יש תשלום קבוע לשירותי צרכנות ותשלום קיבולת. התעריף מתעדכן בתחילת כל חצי שנה.`,
   },
   {
     question: 'האם יש תעריף שעות ביום (תעו״ז) לבית?',
@@ -52,13 +53,13 @@ export default function UtilityBillsPage() {
     <CalculatorLayout
       pageUrl="/savings/utility-bills"
       title="מחשבון חשבון חשמל ומים"
-      description="אומדן לחשבון חשמל ולחשבון מים וביוב ביתי לפי תעריפי 2026."
+      description="אומדן לחשבון חשמל ולחשבון מים וביוב ביתי לפי התעריפים הרשמיים העדכניים."
       breadcrumbs={[
         { label: 'דף הבית', href: '/' },
         { label: 'חיסכון וחובות', href: '/savings' },
         { label: 'חשבון חשמל ומים' },
       ]}
-      lastUpdated="2026-11-20"
+      lastUpdated="2026-12-31"
       quickAnswer={
         <p>
           חשבון חשמל = צריכה × {ELECTRICITY_HOUSEHOLD_2026.agorotPerKwh} אגורות לקוט״ש + תשלום קבוע, ועליהם מע״מ {vatPct}.
@@ -104,7 +105,7 @@ export default function UtilityBillsPage() {
         <ul>
           <li>
             <a href={ELECTRICITY_HOUSEHOLD_2026.sourceUrl} target="_blank" rel="noopener noreferrer">
-              רשות החשמל — ספר התעריפים, יולי 2026
+              רשות החשמל — לוחות התעריפים המעודכנים ל־{formatShortDate(ELECTRICITY_HOUSEHOLD_2026.validFrom)}
             </a>
           </li>
           <li>
