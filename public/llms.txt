@@ -16,6 +16,8 @@
 ## נושאי האתר
 
 - [מחשבון החזר מס לשכירים לפי טופס 106](https://cheshbonai.co.il/personal-tax/tax-refund): הזנה ידנית ללא מסמכים לשנים 2020–2026, פירוט מס וזיכויים. אומדן בלבד, אינו המלצה או ייעוץ אישי; יש להתייעץ עם יועץ מס, רואה חשבון או עורך דין לפי העניין.
+- [מדריכי החזר מס: סטטוס, טופס 135, ביטוח חיים, חייל משוחרר, אחרי לידה](https://cheshbonai.co.il/personal-tax/tax-refund/form-135): מדריכים לפי פרסומי רשות המסים, נבדקו ב-31.12.2026.
+- [דמי אבטלה: התפטרות, תקופת אכשרה ועבודה חלקית](https://cheshbonai.co.il/employee-rights/unemployment-benefits/resignation): לפי הביטוח הלאומי, נבדקו ב-31.12.2026.
 
 - [שכר ומסים אישיים](https://cheshbonai.co.il/personal-tax)
 - [זכויות עובדים](https://cheshbonai.co.il/employee-rights)
