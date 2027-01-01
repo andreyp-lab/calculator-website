@@ -3,6 +3,7 @@ import { blogPosts } from '@/content/blog/registry';
 import { ALL_TERMS } from '@/lib/data/glossary';
 import { BUSINESS_TYPES } from '@/lib/data/business-setup/business-types';
 import { SALARY_PAGE_AMOUNTS, SALARY_PAGE_AMOUNTS_ADDED_2026_12_31 } from '@/lib/data/salary-pages';
+import { HOURLY_PAGE_RATES } from '@/lib/data/hourly-wage-pages';
 import { EVERYDAY_PAGES } from '@/lib/data/everyday-pages';
 import { ARNONA_CITY_PAGES } from '@/lib/data/arnona-city-pages';
 
@@ -32,6 +33,8 @@ const WORK_GRANT_GUIDES = [
 const TAX_REFUND_GUIDES = ['status', 'form-135', 'life-insurance', 'discharged-soldier', 'after-birth'] as const;
 
 const UNEMPLOYMENT_GUIDES = ['resignation', 'qualifying-period', 'part-time-work'] as const;
+
+const RESERVE_DUTY_GUIDES = ['calculation', 'employee', 'self-employed', 'grants', 'credit-points', 'work-rights'] as const;
 
 const BUSINESS_START_GUIDES = [
   'partnership',
@@ -127,6 +130,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...SALARY_PAGE_AMOUNTS.map((a) =>
       make(`/salary/${a}`, 'monthly', 0.8, SALARY_PAGE_AMOUNTS_ADDED_2026_12_31.includes(a) ? DATA_REFRESH_2026_12_31 : new Date('2026-08-15')),
     ),
+    // דפי "X ₪ לשעה כמה זה בחודש" (1.1.2027) — נגזרים מאותה רשימת תעריפים כמו הדפים עצמם
+    make('/salary/hourly', 'monthly', 0.85, new Date('2027-01-01')),
+    ...HOURLY_PAGE_RATES.map((r) => make(`/salary/hourly/${r}`, 'monthly', 0.8, new Date('2027-01-01'))),
     make('/personal-tax/tax-refund', 'weekly', 0.95, DATA_REFRESH_2026_12_31),
     // מדריכי־בן של החזר מס (31.12.2026)
     ...TAX_REFUND_GUIDES.map((slug) => make(`/personal-tax/tax-refund/${slug}`, 'monthly', 0.82, DATA_REFRESH_2026_12_31)),
@@ -153,7 +159,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     make('/employee-rights/unemployment-benefits', 'monthly', 0.90, DATA_REFRESH_2026_12_31),
     ...UNEMPLOYMENT_GUIDES.map((slug) => make(`/employee-rights/unemployment-benefits/${slug}`, 'monthly', 0.82, DATA_REFRESH_2026_12_31)),
     make('/employee-rights/work-grant/payment-dates', 'monthly', 0.82, DATA_REFRESH_2026_12_31),
-    make('/employee-rights/reserve-duty-pay', 'monthly', 0.90),
+    make('/employee-rights/reserve-duty-pay', 'monthly', 0.90, new Date('2027-01-01')),
+    ...RESERVE_DUTY_GUIDES.map((slug) => make(`/employee-rights/reserve-duty-pay/${slug}`, 'monthly', 0.82, new Date('2027-01-01'))),
     make('/employee-rights/minimum-wage', 'monthly', 0.90),
     make('/employee-rights/recreation-pay', 'monthly', 0.90),
     make('/employee-rights/annual-leave', 'monthly', 0.85),

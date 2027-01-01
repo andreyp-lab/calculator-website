@@ -12,14 +12,7 @@ const REFUND_SERVICE = 'https://www.gov.il/he/service/itc135';
 const RESERVE_GUIDE = 'https://www.gov.il/he/pages/warrior-credit-points';
 
 const POINT_MONTHLY = CREDIT_POINT_2026.monthly;
-const POINT_ANNUAL = CREDIT_POINT_2026.annual;
 
-// רשות המסים, "נקודות זיכוי למשרתי מילואים לוחמים" — טבלת הסיכום לשנות המס 2026 ו-2027. נקרא ב-31.12.2026.
-const RESERVE_POINTS: readonly (readonly [string, number])[] = [
-  ['30–39', 0.5], ['40–49', 0.75], ['50–54', 1], ['55–59', 1.25], ['60–64', 1.5], ['65–69', 1.75],
-  ['70–74', 2], ['75–79', 2.25], ['80–84', 2.5], ['85–89', 2.75], ['90–94', 3], ['95–99', 3.25],
-  ['100–104', 3.5], ['105–109', 3.75], ['110 ומעלה', 4],
-];
 
 export const metadata: Metadata = withPageSocialMetadata({
   title: 'החזר מס לחייל משוחרר: נקודות זיכוי ואיך מקבלים אותן',
@@ -161,26 +154,8 @@ export default function DischargedSoldierRefundPage() {
         ב<a href={RESERVE_GUIDE} target="_blank" rel="noopener noreferrer">דף ההסבר של רשות המסים</a> נכתב
         שלפי סעיף 39ב לפקודת מס הכנסה, בהוראת שעה לשנים 2026 ו-2027, משרתי מילואים לוחמים זכאים לנקודות
         זיכוי. הזכאות נקבעת לפי אישור מצה״ל ולפי מספר ימי שירות המילואים כלוחם בשנה שקדמה לשנת הזכאות.
-        נקודת זיכוי שווה {formatCurrency(POINT_ANNUAL)} בשנה.
-      </p>
-      <div className="overflow-x-auto">
-        <table>
-          <caption>נקודות זיכוי למשרתי מילואים לוחמים, שנות המס 2026 ו-2027</caption>
-          <thead>
-            <tr><th scope="col">ימי מילואים כלוחם בשנה הקודמת</th><th scope="col">נקודות זיכוי</th><th scope="col">שווי שנתי</th></tr>
-          </thead>
-          <tbody>
-            {RESERVE_POINTS.map(([days, points]) => (
-              <tr key={days}><th scope="row">{days}</th><td>{points}</td><td>{formatCurrency(points * POINT_ANNUAL)}</td></tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p>
-        שכירים מדווחים על כך בטופס 101 בתחילת שנת המס, בצירוף האישור מצה״ל. שכיר שעובד ביותר ממקום אחד
-        מסדיר זאת בתיאום מס, ועצמאי דורש את הנקודות בדוח השנתי. דף ההסבר אינו מפרט איך מבקשים את הנקודות
-        בדיעבד בבקשה להחזר מס. התחשיב באתר אינו מחשב נקודות אלה אוטומטית, ולכן מוסיפים אותן לנקודות
-        הזיכוי שאומתו.
+        זו הטבה נפרדת מנקודות החייל המשוחרר. הטבלה המלאה, השווי בשקלים ואופן המימוש בעמוד{' '}
+        <Link href="/employee-rights/reserve-duty-pay/credit-points">נקודות זיכוי למשרתי מילואים לוחמים</Link>.
       </p>
     </GuideArticle>
   );
