@@ -228,7 +228,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     make('/savings/overdraft', 'monthly', 0.85, new Date('2026-11-20')),
     make('/investments/currency-converter', 'daily', 0.80, new Date('2026-11-20')),
     make('/savings/cpi-linkage', 'monthly', 0.85, DATA_REFRESH_2026_12_22),
-    make('/savings/utility-bills', 'monthly', 0.85, DATA_REFRESH_2026_12_31),
+    make('/savings/utility-bills', 'monthly', 0.85, new Date('2027-01-01')), // תיקון: התשלום הקבוע בחשמל הוא חודשי
     make('/investments/securities-tax', 'monthly', 0.85, new Date('2026-11-20')),
     make('/real-estate/arnona-discount', 'monthly', 0.85, new Date('2026-11-20')),
     make('/savings/loan-methods', 'monthly', 0.85, new Date('2026-11-20')),

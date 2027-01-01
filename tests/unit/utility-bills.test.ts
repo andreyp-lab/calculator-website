@@ -2,12 +2,13 @@ import { describe, it, expect } from 'vitest';
 import { calculateElectricityBill, calculateWaterBill, waterQuotaM3 } from '@/lib/calculators/utility-bills';
 import { ELECTRICITY_HOUSEHOLD_2026, WATER_HOUSEHOLD_2026 } from '@/lib/constants/utilities-2026';
 
-describe('constants match the official sources (electricity read on 2026-12-31, water on 2026-11-20)', () => {
+describe('constants match the official sources (electricity read on 2026-12-31 and 2027-01-01, water on 2026-11-20)', () => {
   it('electricity from 1.1.2027: 54.78 agorot ex VAT = 64.64 with 18% VAT', () => {
     expect(ELECTRICITY_HOUSEHOLD_2026.agorotPerKwh).toBe(54.78);
     expect(Math.round(ELECTRICITY_HOUSEHOLD_2026.agorotPerKwh * 1.18 * 100) / 100).toBe(64.64);
-    expect(ELECTRICITY_HOUSEHOLD_2026.fixedPerBillSinglePhase).toBe(9.98 + 16.22);
-    expect(ELECTRICITY_HOUSEHOLD_2026.fixedPerBillThreePhase).toBe(11.57 + 16.15);
+    // לוח 5.4: ₪ לחודש (לא לחשבון דו־חודשי)
+    expect(ELECTRICITY_HOUSEHOLD_2026.fixedPerMonthSinglePhase).toBe(9.98 + 16.22);
+    expect(ELECTRICITY_HOUSEHOLD_2026.fixedPerMonthThreePhase).toBe(11.57 + 16.15);
     expect(ELECTRICITY_HOUSEHOLD_2026.capacityPerKvaYear).toBe(7.27);
   });
   it('water: 7.21/13.24 ex VAT = 8.51/15.62 with VAT (as printed in the book)', () => {
@@ -20,22 +21,23 @@ describe('calculateElectricityBill', () => {
   it('600 kWh, two months, single phase, no capacity: energy + fixed + VAT', () => {
     const r = calculateElectricityBill({ kwh: 600, billingMonths: 2, phase: 'single' })!;
     expect(r.energy).toBe(328.68); // 600 × 0.5478
-    expect(r.fixed).toBe(26.2);
-    expect(r.beforeVat).toBe(354.88);
-    expect(r.vat).toBe(63.88);
-    expect(r.total).toBe(418.76);
-    expect(r.effectivePerKwh).toBe(0.7);
+    expect(r.fixed).toBe(52.4); // 26.20 ₪ לחודש × 2
+    expect(r.beforeVat).toBe(381.08);
+    expect(r.vat).toBe(68.59);
+    expect(r.total).toBe(449.67);
+    expect(r.effectivePerKwh).toBe(0.75);
   });
 
   it('three phase fixed charge', () => {
     const r = calculateElectricityBill({ kwh: 0, billingMonths: 2, phase: 'three' })!;
-    expect(r.fixed).toBe(27.72);
+    // תואם לנספח 2 של רשות החשמל: 27.7 ₪ לחודש לצרכן ביתי 3×25
+    expect(r.fixed).toBe(55.44); // 27.72 ₪ לחודש × 2
     expect(r.effectivePerKwh).toBe(0);
   });
 
-  it('monthly billing halves the fixed charge and the quota of welfare discount', () => {
+  it('monthly billing charges one monthly fixed charge', () => {
     const r = calculateElectricityBill({ kwh: 300, billingMonths: 1, phase: 'single' })!;
-    expect(r.fixed).toBe(13.1); // 26.20 / 2
+    expect(r.fixed).toBe(26.2);
   });
 
   it('capacity charge scales with kVA and period', () => {
