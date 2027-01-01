@@ -81,7 +81,7 @@ export function UtilityBillsCalculator({ sections = ['electricity', 'water'] }: 
                 </p>
                 {Number(kva) === 0 && (
                   <p className="mt-2 text-sm text-ink/70">
-                    החישוב אינו כולל תשלום קיבולת עד שתזינו גודל חיבור בקו״א; הוא מוסיף כמה שקלים לחשבון.
+                    החישוב אינו כולל תשלום קיבולת עד שתזינו גודל חיבור בקו״א; גובהו תלוי בגודל החיבור.
                   </p>
                 )}
               </>
@@ -129,7 +129,7 @@ export function UtilityBillsCalculator({ sections = ['electricity', 'water'] }: 
       )}
 
       <p className="text-sm leading-relaxed text-ink/70">
-        תעריפים: חשמל — לוחות התעריפים של רשות החשמל, בתוקף מ־{ELECTRICITY_HOUSEHOLD_2026.validFrom} (נבדקו ב־31.12.2026); מים —
+        תעריפים: חשמל — לוחות התעריפים של רשות החשמל, בתוקף מ־{ELECTRICITY_HOUSEHOLD_2026.validFrom} (נבדקו ב־1.1.2027); מים —
         ספר התעריפים של רשות המים, בתוקף מ־{WATER_HOUSEHOLD_2026.validFrom} (נבדק ב־20.11.2026). תעריף המים כולל ביוב לצרכני תאגיד מים;
         ברשויות שטרם התאגדו יש תעריף ביוב מקומי נפרד. תעריפי המים ל־2027 טרם נבדקו.
       </p>

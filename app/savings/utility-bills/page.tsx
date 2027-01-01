@@ -59,7 +59,7 @@ export default function UtilityBillsPage() {
         { label: 'חיסכון וחובות', href: '/savings' },
         { label: 'חשבון חשמל ומים' },
       ]}
-      lastUpdated="2026-12-31"
+      lastUpdated="2027-01-01"
       quickAnswer={
         <p>
           חשבון חשמל = צריכה × {ELECTRICITY_HOUSEHOLD_2026.agorotPerKwh} אגורות לקוט״ש + תשלום קבוע, ועליהם מע״מ {vatPct}.
@@ -72,12 +72,12 @@ export default function UtilityBillsPage() {
         <>
           <h2>איך מחושב חשבון החשמל</h2>
           <p>
-            החשבון כולל שלושה רכיבים: תשלום לפי צריכה (אגורות לקוט״ש), תשלום קבוע לשירותי צרכנות לכל חשבון, ותשלום
+            החשבון כולל שלושה רכיבים: תשלום לפי צריכה (אגורות לקוט״ש), תשלום קבוע חודשי לשירותי צרכנות, ותשלום
             קיבולת לפי גודל החיבור. על הסכום חל מע״מ. התעריפים נקבעים על ידי רשות החשמל ומתעדכנים בתחילת כל חצי שנה.
           </p>
           <h3>דוגמה מחושבת</h3>
           <p>
-            600 קוט״ש × {ELECTRICITY_HOUSEHOLD_2026.agorotPerKwh} אגורות = {money(E.energy)}; תשלום קבוע {money(E.fixed)};
+            600 קוט״ש × {ELECTRICITY_HOUSEHOLD_2026.agorotPerKwh} אגורות = {money(E.energy)}; תשלום קבוע לחודשיים {money(E.fixed)};
             סך לפני מע״מ {money(E.beforeVat)}; מע״מ {money(E.vat)}; סך הכול {money(E.total)}.
           </p>
 

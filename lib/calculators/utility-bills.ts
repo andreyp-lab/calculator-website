@@ -48,9 +48,9 @@ export function calculateElectricityBill(input: ElectricityInput): ElectricityRe
     const discountedKwh = Math.min(kwh, e.welfareDiscountKwhPerMonth * billingMonths);
     welfareDiscount = ((discountedKwh * e.agorotPerKwh) / 100) * (e.welfareDiscountPct / 100);
   }
-  // התשלום הקבוע מפורסם לחשבון דו־חודשי; בחיוב חודשי מחלקים לחצי
-  const fixedPerBill = phase === 'single' ? e.fixedPerBillSinglePhase : e.fixedPerBillThreePhase;
-  const fixed = fixedPerBill * (billingMonths / 2);
+  // התשלום הקבוע מפורסם ב־₪ לחודש; בחשבון דו־חודשי הוא נגבה פעמיים
+  const fixedPerMonth = phase === 'single' ? e.fixedPerMonthSinglePhase : e.fixedPerMonthThreePhase;
+  const fixed = fixedPerMonth * billingMonths;
   const capacity = (kva * e.capacityPerKvaYear * billingMonths) / 12;
   const energy = energyBeforeDiscount - welfareDiscount;
   const beforeVat = energy + fixed + capacity;
