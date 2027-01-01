@@ -1,5 +1,6 @@
 import { withPageSocialMetadata } from '@/lib/config/site-info';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { OfficialBenefitPage } from '@/components/verification/OfficialBenefitPage';
 import { LaborRightsCalculator } from '@/components/calculators/LaborRightsCalculator';
 
@@ -55,6 +56,14 @@ export default function UnemploymentBenefitsPage() {
         </div>
         <p className="mt-4 text-sm leading-relaxed text-ink/70">לנשים בגיל 57–67 שנולדו מ־1.1.1960 ואילך מפרסם הביטוח הלאומי מכסה של עד 300 ימים בתקופה של 18 חודשים. המקור והחריגים מתעדכנים באתר הביטוח הלאומי.</p>
         <a href="https://www.btl.gov.il/benefits/unemployment/pages/tkufat_zakaut.aspx" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block font-semibold text-gold underline underline-offset-4">מקור: הביטוח הלאומי — תקופת הזכאות ↗</a>
+      </section>
+      <section className="mt-8 rounded-2xl border border-border bg-white p-6 shadow-sm">
+        <h2 className="text-2xl font-bold text-ink">מדריכים נוספים על דמי אבטלה</h2>
+        <ul className="mt-4 space-y-2 leading-relaxed text-ink/80">
+          <li><Link href="/employee-rights/unemployment-benefits/resignation" className="font-semibold text-gold underline underline-offset-4">דמי אבטלה למתפטר</Link>: מתי מחכים 90 יום ומתי לא.</li>
+          <li><Link href="/employee-rights/unemployment-benefits/qualifying-period" className="font-semibold text-gold underline underline-offset-4">תקופת אכשרה</Link>: 12 חודשי עבודה מתוך 18, ומה נספר.</li>
+          <li><Link href="/employee-rights/unemployment-benefits/part-time-work" className="font-semibold text-gold underline underline-offset-4">עבודה חלקית בזמן אבטלה</Link>: איך ההכנסה מנוכה ומה מדווחים.</li>
+        </ul>
       </section>
     </OfficialBenefitPage>
   );

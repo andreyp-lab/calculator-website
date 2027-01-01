@@ -18,10 +18,20 @@ import { TAX_BRACKETS_2026, CREDIT_POINT_2026 } from '@/lib/constants/tax-2026';
 export const SALARY_PAGE_AMOUNTS: number[] = [
   // 6,500 עד 25,000 בקפיצות של 500 ₪
   ...Array.from({ length: (25_000 - 6_500) / 500 + 1 }, (_, i) => 6_500 + i * 500),
+  // שכר גבוה: קפיצות של 1,000 ₪ עד 30,000, ואז סכומים עגולים
+  26_000,
+  27_000,
+  28_000,
+  29_000,
   30_000,
   35_000,
   40_000,
+  45_000,
+  50_000,
 ];
+
+/** סכומים שנוספו ב-31.12.2026 (לתאריך העדכון במפת האתר). */
+export const SALARY_PAGE_AMOUNTS_ADDED_2026_12_31: readonly number[] = [26_000, 27_000, 28_000, 29_000, 45_000, 50_000];
 
 export function isSalaryPageAmount(amount: number): boolean {
   return SALARY_PAGE_AMOUNTS.includes(amount);

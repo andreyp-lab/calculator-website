@@ -36,6 +36,11 @@ export default function Page() {
           <h2>איך מגישים</h2>
           <p>מגישים בקשה לאגף הגבייה של העירייה עם מסמכי הכנסה, ומשלמים את הארנונה עד 31 בדצמבר. מגיעה הנחה אחת בלבד, הגבוהה. לחישוב הארנונה עצמה: <Link href="/real-estate/arnona">מחשבון ארנונה</Link>. לעסקים: <Link href="/real-estate/arnona-business">ארנונה לעסקים</Link>.</p>
           <p>גם ההנחות הסוציאליות האחרות (אזרח ותיק, נכה, עולה) מפורטות בצו של כל עיר ובמחשבון הארנונה.</p>
+          <h2>הנחות לפי קבוצה</h2>
+          <ul>
+            <li><Link href="/real-estate/arnona-discount/senior-citizens">הנחה בארנונה לאזרח ותיק</Link>: שלושת המסלולים וההנחות בצווי הערים.</li>
+            <li><Link href="/real-estate/arnona-discount/disability">הנחה בארנונה לנכים</Link>: התקרות לפי סוג הנכות.</li>
+          </ul>
         </>
       }
       faq={<FAQ items={faqItems} />}

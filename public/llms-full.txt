@@ -6,9 +6,15 @@
 
 - [מרכז המסים האישיים](https://cheshbonai.co.il/personal-tax)
 - [שכר נטו וברוטו](https://cheshbonai.co.il/personal-tax/salary-net-gross)
+- [שכר לפי שעה: כמה זה בחודש, ברוטו ונטו](https://cheshbonai.co.il/salary/hourly)
 - [מס הכנסה](https://cheshbonai.co.il/personal-tax/income-tax)
 - [נקודות זיכוי](https://cheshbonai.co.il/personal-tax/tax-credits)
 - [מחשבון החזר מס לשכירים לפי טופס 106, 2020–2026](https://cheshbonai.co.il/personal-tax/tax-refund): נתוני 158/172, 042, 244/245, 045/086 בהזנה ידנית. חישוב מס שנתי, נקודות ילדים בתנאים המוגדרים, פנסיה ותרומות. מקרים מורכבים דורשים סכומים מאומתים. המידע אינו המלצה או ייעוץ אישי; יש להתייעץ עם יועץ מס, רואה חשבון או עורך דין לפי העניין.
+- [בדיקת סטטוס החזר מס](https://cheshbonai.co.il/personal-tax/tax-refund/status)
+- [טופס 135: איך מגישים בקשה להחזר מס](https://cheshbonai.co.il/personal-tax/tax-refund/form-135)
+- [החזר מס על ביטוח חיים וביטוח משכנתא](https://cheshbonai.co.il/personal-tax/tax-refund/life-insurance)
+- [החזר מס לחייל משוחרר ונקודות זיכוי למילואים](https://cheshbonai.co.il/personal-tax/tax-refund/discharged-soldier)
+- [החזר מס אחרי לידה ולהורים לילדים קטנים](https://cheshbonai.co.il/personal-tax/tax-refund/after-birth)
 - [מדריך תלוש שכר](https://cheshbonai.co.il/salaried/payslip-guide)
 
 ## זכויות עובדים
@@ -32,6 +38,8 @@
 - [מחשבון מחזור משכנתא](https://cheshbonai.co.il/real-estate/refinance-calculator)
 - [מחשבון מס רווחי הון על ניירות ערך](https://cheshbonai.co.il/investments/securities-tax)
 - [הנחה בארנונה לפי הכנסה](https://cheshbonai.co.il/real-estate/arnona-discount)
+- [הנחה בארנונה לאזרח ותיק](https://cheshbonai.co.il/real-estate/arnona-discount/senior-citizens)
+- [הנחה בארנונה לנכים](https://cheshbonai.co.il/real-estate/arnona-discount/disability)
 - [מחשבונים יומיומיים](https://cheshbonai.co.il/calc)
 - [מחשבון אחוזים](https://cheshbonai.co.il/calc/percentages)
 - [מחשבון הנחה](https://cheshbonai.co.il/calc/discount)
@@ -57,8 +65,18 @@
 - [מחשבון הריון](https://cheshbonai.co.il/calc/pregnancy)
 - [מחשבון ביוץ](https://cheshbonai.co.il/calc/ovulation)
 - [דמי אבטלה](https://cheshbonai.co.il/employee-rights/unemployment-benefits)
+- [דמי אבטלה למתפטר: 90 יום המתנה והתפטרות מוצדקת](https://cheshbonai.co.il/employee-rights/unemployment-benefits/resignation)
+- [תקופת אכשרה לדמי אבטלה: 12 חודשים מתוך 18](https://cheshbonai.co.il/employee-rights/unemployment-benefits/qualifying-period)
+- [עבודה חלקית בזמן אבטלה](https://cheshbonai.co.il/employee-rights/unemployment-benefits/part-time-work)
+- [איך מחשבים תגמולי מילואים](https://cheshbonai.co.il/employee-rights/reserve-duty-pay/calculation)
+- [מילואים לשכיר: מי משלם ומה המעסיק חייב](https://cheshbonai.co.il/employee-rights/reserve-duty-pay/employee)
+- [תגמולי מילואים לעצמאי](https://cheshbonai.co.il/employee-rights/reserve-duty-pay/self-employed)
+- [מענקים למשרתי מילואים 2026](https://cheshbonai.co.il/employee-rights/reserve-duty-pay/grants)
+- [נקודות זיכוי למשרתי מילואים לוחמים](https://cheshbonai.co.il/employee-rights/reserve-duty-pay/credit-points)
+- [זכויות משרתי מילואים בעבודה](https://cheshbonai.co.il/employee-rights/reserve-duty-pay/work-rights)
 - [תגמולי מילואים](https://cheshbonai.co.il/employee-rights/reserve-duty-pay)
 - [מענק עבודה](https://cheshbonai.co.il/employee-rights/work-grant)
+- [מועדי התשלום של מענק עבודה בגין 2026 ובגין 2025](https://cheshbonai.co.il/employee-rights/work-grant/payment-dates)
 
 ## עצמאים ועסקים
 

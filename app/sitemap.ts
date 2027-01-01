@@ -2,7 +2,8 @@ import type { MetadataRoute } from 'next';
 import { blogPosts } from '@/content/blog/registry';
 import { ALL_TERMS } from '@/lib/data/glossary';
 import { BUSINESS_TYPES } from '@/lib/data/business-setup/business-types';
-import { SALARY_PAGE_AMOUNTS } from '@/lib/data/salary-pages';
+import { SALARY_PAGE_AMOUNTS, SALARY_PAGE_AMOUNTS_ADDED_2026_12_31 } from '@/lib/data/salary-pages';
+import { HOURLY_PAGE_RATES } from '@/lib/data/hourly-wage-pages';
 import { EVERYDAY_PAGES } from '@/lib/data/everyday-pages';
 import { ARNONA_CITY_PAGES } from '@/lib/data/arnona-city-pages';
 
@@ -28,6 +29,12 @@ const WORK_GRANT_GUIDES = [
   'single-parent',
   'couples',
 ] as const;
+
+const TAX_REFUND_GUIDES = ['status', 'form-135', 'life-insurance', 'discharged-soldier', 'after-birth'] as const;
+
+const UNEMPLOYMENT_GUIDES = ['resignation', 'qualifying-period', 'part-time-work'] as const;
+
+const RESERVE_DUTY_GUIDES = ['calculation', 'employee', 'self-employed', 'grants', 'credit-points', 'work-rights'] as const;
 
 const BUSINESS_START_GUIDES = [
   'partnership',
@@ -120,8 +127,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     make('/personal-tax/salary-net-gross', 'weekly', 0.95, FRESH_2026_06_12),
     make('/salary', 'weekly', 0.9, new Date('2026-10-02')),
     // דפי "שכר X ברוטו כמה נטו" — פרוגרמטיים, נגזרים מאותה רשימת סכומים כמו הדפים עצמם
-    ...SALARY_PAGE_AMOUNTS.map((a) => make(`/salary/${a}`, 'monthly', 0.8, new Date('2026-08-15'))),
+    ...SALARY_PAGE_AMOUNTS.map((a) =>
+      make(`/salary/${a}`, 'monthly', 0.8, SALARY_PAGE_AMOUNTS_ADDED_2026_12_31.includes(a) ? DATA_REFRESH_2026_12_31 : new Date('2026-08-15')),
+    ),
+    // דפי "X ₪ לשעה כמה זה בחודש" (1.1.2027) — נגזרים מאותה רשימת תעריפים כמו הדפים עצמם
+    make('/salary/hourly', 'monthly', 0.85, new Date('2027-01-01')),
+    ...HOURLY_PAGE_RATES.map((r) => make(`/salary/hourly/${r}`, 'monthly', 0.8, new Date('2027-01-01'))),
     make('/personal-tax/tax-refund', 'weekly', 0.95, DATA_REFRESH_2026_12_31),
+    // מדריכי־בן של החזר מס (31.12.2026)
+    ...TAX_REFUND_GUIDES.map((slug) => make(`/personal-tax/tax-refund/${slug}`, 'monthly', 0.82, DATA_REFRESH_2026_12_31)),
     make('/personal-tax/tax-return-full', 'weekly', 0.9, DATA_REFRESH_2026_12_31),
     make('/personal-tax/income-tax', 'monthly', 0.90),
     make('/personal-tax/tax-credits', 'monthly', 0.90),
@@ -142,8 +156,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     make('/employee-rights/seniority', 'monthly', 0.85, new Date('2026-11-20')),
     make('/employee-rights/work-hours', 'monthly', 0.80, new Date('2026-11-20')),
     make('/personal-tax/national-insurance', 'monthly', 0.90, new Date('2026-11-20')),
-    make('/employee-rights/unemployment-benefits', 'monthly', 0.90, new Date('2026-10-02')),
-    make('/employee-rights/reserve-duty-pay', 'monthly', 0.90),
+    make('/employee-rights/unemployment-benefits', 'monthly', 0.90, DATA_REFRESH_2026_12_31),
+    ...UNEMPLOYMENT_GUIDES.map((slug) => make(`/employee-rights/unemployment-benefits/${slug}`, 'monthly', 0.82, DATA_REFRESH_2026_12_31)),
+    make('/employee-rights/work-grant/payment-dates', 'monthly', 0.82, DATA_REFRESH_2026_12_31),
+    make('/employee-rights/reserve-duty-pay', 'monthly', 0.90, new Date('2027-01-01')),
+    ...RESERVE_DUTY_GUIDES.map((slug) => make(`/employee-rights/reserve-duty-pay/${slug}`, 'monthly', 0.82, new Date('2027-01-01'))),
     make('/employee-rights/minimum-wage', 'monthly', 0.90),
     make('/employee-rights/recreation-pay', 'monthly', 0.90),
     make('/employee-rights/annual-leave', 'monthly', 0.85),
@@ -230,7 +247,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     make('/savings/cpi-linkage', 'monthly', 0.85, DATA_REFRESH_2026_12_22),
     make('/savings/utility-bills', 'monthly', 0.85, new Date('2027-01-01')), // תיקון: התשלום הקבוע בחשמל הוא חודשי
     make('/investments/securities-tax', 'monthly', 0.85, new Date('2026-11-20')),
-    make('/real-estate/arnona-discount', 'monthly', 0.85, new Date('2026-11-20')),
+    make('/real-estate/arnona-discount', 'monthly', 0.85, DATA_REFRESH_2026_12_31),
+    make('/real-estate/arnona-discount/senior-citizens', 'monthly', 0.8, DATA_REFRESH_2026_12_31),
+    make('/real-estate/arnona-discount/disability', 'monthly', 0.8, DATA_REFRESH_2026_12_31),
     make('/savings/loan-methods', 'monthly', 0.85, new Date('2026-11-20')),
     make('/savings/debt-payoff', 'monthly', 0.85, new Date('2026-11-20')),
     make('/savings/savings-goal', 'monthly', 0.85, new Date('2026-11-20')),

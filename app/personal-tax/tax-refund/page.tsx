@@ -254,6 +254,15 @@ export default function TaxRefundPage() {
             . תוצאת הסימולטור אינה אישור תיאום מס.
           </p>
 
+          <h2>מדריכים לפי מצב</h2>
+          <ul>
+            <li><Link href="/personal-tax/tax-refund/status" className="text-gold underline">בדיקת סטטוס החזר מס</Link>: איפה רואים מה קורה עם בקשה שהוגשה.</li>
+            <li><Link href="/personal-tax/tax-refund/form-135" className="text-gold underline">טופס 135</Link>: איך מגישים בקשה להחזר מס ועד מתי.</li>
+            <li><Link href="/personal-tax/tax-refund/life-insurance" className="text-gold underline">החזר מס על ביטוח חיים וביטוח משכנתא</Link>.</li>
+            <li><Link href="/personal-tax/tax-refund/discharged-soldier" className="text-gold underline">החזר מס לחייל משוחרר</Link> ונקודות זיכוי למשרתי מילואים.</li>
+            <li><Link href="/personal-tax/tax-refund/after-birth" className="text-gold underline">החזר מס אחרי לידה</Link> ולהורים לילדים קטנים.</li>
+          </ul>
+
           <h2>מה עושים אחרי החישוב?</h2>
           <ol>
             <li>משווים מחדש את כל הסכומים לטופסי 106 ולאישורים של אותה שנת מס.</li>
